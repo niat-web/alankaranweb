@@ -1,0 +1,102 @@
+import { Switch, Route, Router as WouterRouter } from "wouter";
+import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
+import { Toaster } from "@/components/ui/toaster";
+import { TooltipProvider } from "@/components/ui/tooltip";
+import { AnimatePresence } from "framer-motion";
+import { Suspense, lazy } from "react";
+import { HelmetProvider } from "react-helmet-async";
+import Navbar from "@/components/Navbar";
+import LenisProvider from "@/components/LenisProvider";
+import WhatsAppButton from "@/components/WhatsAppButton";
+import CustomCursor from "@/components/CustomCursor";
+import NotFound from "@/pages/not-found";
+
+const Home = lazy(() => import("@/pages/Home"));
+const About = lazy(() => import("@/pages/About"));
+const Services = lazy(() => import("@/pages/Services"));
+const DestinationWeddings = lazy(() => import("@/pages/DestinationWeddings"));
+
+const WeddingStories = lazy(() => import("@/pages/WeddingStories"));
+const Gallery = lazy(() => import("@/pages/Gallery"));
+const Testimonials = lazy(() => import("@/pages/Testimonials"));
+const Contact = lazy(() => import("@/pages/Contact"));
+
+const queryClient = new QueryClient();
+
+function PageLoader() {
+  return (
+    <div
+      className="min-h-screen flex items-center justify-center"
+      style={{ background: "hsl(43 25% 96%)" }}
+    >
+      <div className="text-center">
+        <p
+          className="font-serif text-3xl tracking-[0.15em]"
+          style={{ color: "hsl(150 15% 20%)" }}
+        >
+          ALANKARAN
+        </p>
+        <div
+          className="h-px w-16 mx-auto mt-4"
+          style={{ background: "hsl(45 30% 65%)", animation: "pulse 1.5s ease-in-out infinite" }}
+        />
+      </div>
+    </div>
+  );
+}
+
+function Router() {
+  return (
+    <AnimatePresence mode="wait">
+      <Switch>
+        <Route path="/" component={() => (
+          <Suspense fallback={<PageLoader />}><Home /></Suspense>
+        )} />
+        <Route path="/about" component={() => (
+          <Suspense fallback={<PageLoader />}><About /></Suspense>
+        )} />
+        <Route path="/services" component={() => (
+          <Suspense fallback={<PageLoader />}><Services /></Suspense>
+        )} />
+        <Route path="/destination-weddings" component={() => (
+          <Suspense fallback={<PageLoader />}><DestinationWeddings /></Suspense>
+        )} />
+        <Route path="/wedding-stories" component={() => (
+          <Suspense fallback={<PageLoader />}><WeddingStories /></Suspense>
+        )} />
+        <Route path="/gallery" component={() => (
+          <Suspense fallback={<PageLoader />}><Gallery /></Suspense>
+        )} />
+        <Route path="/testimonials" component={() => (
+          <Suspense fallback={<PageLoader />}><Testimonials /></Suspense>
+        )} />
+        <Route path="/contact" component={() => (
+          <Suspense fallback={<PageLoader />}><Contact /></Suspense>
+        )} />
+        <Route component={NotFound} />
+      </Switch>
+    </AnimatePresence>
+  );
+}
+
+function App() {
+  return (
+    <HelmetProvider>
+      <QueryClientProvider client={queryClient}>
+        <TooltipProvider>
+          <LenisProvider>
+            <CustomCursor />
+            <WouterRouter base={import.meta.env.BASE_URL.replace(/\/$/, "")}>
+              <Navbar />
+              <Router />
+              <WhatsAppButton />
+            </WouterRouter>
+          </LenisProvider>
+          <Toaster />
+        </TooltipProvider>
+      </QueryClientProvider>
+    </HelmetProvider>
+  );
+}
+
+export default App;

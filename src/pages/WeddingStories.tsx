@@ -1,0 +1,144 @@
+import { Link } from "wouter";
+import { motion } from "framer-motion";
+import Footer from "@/components/Footer";
+import SEO from "@/components/SEO";
+
+const stories = [
+  {
+    couple: "Priya & Arjun",
+    date: "March 2024",
+    location: "Udaipur, Rajasthan",
+    theme: "Royal Palace",
+    color: "Burgundy, Gold & Ivory",
+    story: [
+      "The moment Priya described her dream — a ceremony that felt like stepping inside a Mughal miniature painting — we knew this would be unlike anything we'd created before. The City Palace as backdrop, Lake Pichola shimmering at dusk, and a mandap of seven thousand marigolds and white tuberoses.",
+      "Every element was chosen to feel simultaneously ancient and perfectly of this moment. The florals took three days to install. The lighting was calibrated to the exact quality of Udaipur's evening light. On the day itself, Priya's guests fell silent as she arrived through a tunnel of hanging jasmine and soft candlelight.",
+    ],
+  },
+  {
+    couple: "Meera & Rohit",
+    date: "January 2024",
+    location: "Goa",
+    theme: "Coastal Elegance",
+    color: "White, Coral & Sea Green",
+    story: [
+      "Meera and Rohit wanted their wedding to feel like the most beautiful version of a Goa sunset — warm, unhurried, and bathed in that particular quality of coastal light that cannot be manufactured.",
+      "The ceremony was held on the cliffs above the sea, the reception in a colonial Portuguese house transformed by thousands of white florals, rattan lanterns, and the scent of sea air mixed with jasmine. Every photograph from this wedding looks like it belongs in a magazine.",
+    ],
+  },
+  {
+    couple: "Ananya & Vikram",
+    date: "November 2023",
+    location: "Jaipur Palace",
+    theme: "Mughal Garden",
+    color: "Sage, Ivory & Antique Gold",
+    story: [
+      "Ananya and Vikram were drawn to the idea of a garden — not a decorative garden, but an immersive living environment where every surface told a story. We created a Mughal-inspired paradise: geometric planting beds of white roses and herbs, water channels of rose petals, and a marble mandap of breathtaking intricacy.",
+      "The reception was held in a courtyard where hundreds of brass lanterns cast warm geometric shadows across whitewashed walls. It was, as one guest said, 'like a dream you've never had before, but one you'll remember forever.'",
+    ],
+  },
+];
+
+const images = [
+  "/images/royal_mandap.png",
+  "/images/coastal_wedding.png",
+  "/images/mughal_garden.png",
+  "/images/floral_stage.png",
+  "/images/bridal_entry.png",
+  "/images/engagement_decor.png",
+  "/images/grand_reception.png",
+  "/images/floral_detail.png",
+];
+
+export default function WeddingStories() {
+  return (
+    <div className="bg-background text-foreground">
+      <SEO 
+        title="Real Wedding Stories" 
+        description="Read the real wedding stories of couples who celebrated their love with Alankaran's luxury planning and styling."
+      />
+      {/* Hero */}
+      <section className="relative h-[65vh] flex items-end pb-20 overflow-hidden">
+        <div className="absolute inset-0" style={{ backgroundImage: `url(${images[0]})`, backgroundSize: "cover", backgroundPosition: "center" }} />
+        <div className="absolute inset-0" style={{ background: "linear-gradient(to top, hsl(var(--background)) 0%, transparent 60%)" }} />
+        <div className="relative max-w-screen-xl mx-auto px-6 lg:px-12">
+          <motion.p className="section-label mb-4" initial={{ opacity: 0 }} animate={{ opacity: 1 }}>Real Weddings</motion.p>
+          <motion.h1 className="font-serif text-5xl lg:text-8xl leading-[0.9]" initial={{ opacity: 0, y: 40 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.2, duration: 1 }}>
+            Celebrations<br />That Live Forever
+          </motion.h1>
+        </div>
+      </section>
+
+      {/* Stories */}
+      <div className="max-w-screen-xl mx-auto px-6 lg:px-12">
+        {stories.map((s, i) => (
+          <article key={s.couple} className="py-24 border-b border-border/40">
+            {/* Header */}
+            <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-start mb-12">
+              <div>
+                <p className="section-label mb-4">{s.date} — {s.location}</p>
+                <h2 className="font-serif text-4xl lg:text-6xl mb-4">
+                  <motion.span
+                    initial={{ opacity: 0, y: 30 }}
+                    whileInView={{ opacity: 1, y: 0 }}
+                    viewport={{ once: true }}
+                    transition={{ duration: 0.9 }}
+                  >
+                    {s.couple}
+                  </motion.span>
+                </h2>
+                <div className="flex gap-4">
+                  <div>
+                    <p className="section-label mb-1">Theme</p>
+                    <p className="font-sans text-sm font-light">{s.theme}</p>
+                  </div>
+                  <div className="w-px" style={{ background: "hsl(45 30% 80%)" }} />
+                  <div>
+                    <p className="section-label mb-1">Palette</p>
+                    <p className="font-sans text-sm font-light">{s.color}</p>
+                  </div>
+                </div>
+              </div>
+              <div className="aspect-[16/9]" style={{ backgroundImage: `url(${images[i % images.length]})`, backgroundSize: "cover", backgroundPosition: "center" }} />
+            </div>
+
+            {/* Story text */}
+            <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 mb-12">
+              {s.story.map((para, j) => (
+                <p key={j} className="font-sans text-sm font-light text-muted-foreground leading-relaxed" style={{ lineHeight: "2" }}>
+                  {para}
+                </p>
+              ))}
+            </div>
+
+            {/* Image grid */}
+            <div className="grid grid-cols-3 gap-3">
+              <div className="col-span-2 aspect-[16/9]" style={{ backgroundImage: `url(${images[(i + 1) % images.length]})`, backgroundSize: "cover", backgroundPosition: "center" }} />
+              <div className="space-y-3">
+                <div className="aspect-square" style={{ backgroundImage: `url(${images[(i + 2) % images.length]})`, backgroundSize: "cover", backgroundPosition: "center" }} />
+                <div className="aspect-square" style={{ backgroundImage: `url(${images[i % images.length]})`, backgroundSize: "cover", backgroundPosition: "center" }} />
+              </div>
+            </div>
+          </article>
+        ))}
+
+        {/* CTA */}
+        <section className="py-24 text-center">
+          <p className="section-label mb-4">Your Story Awaits</p>
+          <h2 className="font-serif text-4xl lg:text-5xl mb-6">Ready to write your chapter?</h2>
+          <Link href="/contact">
+            <motion.button
+              className="px-10 py-4 bg-primary text-primary-foreground section-label"
+              whileHover={{ scale: 1.03 }}
+              data-testid="btn-stories-contact"
+            >
+              Begin Your Story
+            </motion.button>
+          </Link>
+        </section>
+      </div>
+
+      <Footer />
+    </div>
+  );
+}
