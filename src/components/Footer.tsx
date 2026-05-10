@@ -1,6 +1,6 @@
 import { Link } from "wouter";
 import { motion } from "framer-motion";
-import { SiPinterest, SiFacebook, SiInstagram, SiYoutube, SiWhatsapp } from "react-icons/si";
+import { SiFacebook, SiInstagram, SiWhatsapp } from "react-icons/si";
 import { useState } from "react";
 
 const services = [
@@ -54,9 +54,7 @@ export default function Footer() {
             <div className="flex items-center gap-4 mt-6">
               {[
                 { Icon: SiInstagram, label: "Instagram", href: "https://www.instagram.com/alankaranevents" },
-                { Icon: SiPinterest, label: "Pinterest", href: "#" },
                 { Icon: SiFacebook, label: "Facebook", href: "https://www.facebook.com/alankaranevents" },
-                { Icon: SiYoutube, label: "YouTube", href: "#" },
                 { Icon: SiWhatsapp, label: "WhatsApp", href: "https://api.whatsapp.com/send/?phone=918977611886&text=Hi%21+Can+you+provide+me+with+more+information+on+your+event+planning+services%3F&type=phone_number&app_absent=0" },
               ].map(({ Icon, label, href }) => (
                 <motion.a
@@ -113,25 +111,25 @@ export default function Footer() {
           <div>
             <p className="section-label mb-6" style={{ color: "hsl(45 30% 60%)" }}>Contact</p>
             <div className="space-y-3 mb-8">
-              <p className="font-sans text-sm" style={{ color: "hsl(43 25% 55%)", fontWeight: 300 }}>
+              <a href="mailto:chaitanya@alankaran.com" className="block font-sans text-sm hover:underline hover:text-white transition-colors" style={{ color: "hsl(43 25% 55%)", fontWeight: 300 }}>
                 chaitanya@alankaran.com
-              </p>
-              <p className="font-sans text-sm" style={{ color: "hsl(43 25% 55%)", fontWeight: 300 }}>
+              </a>
+              <a href="mailto:chandrika@alankaran.com" className="block font-sans text-sm hover:underline hover:text-white transition-colors" style={{ color: "hsl(43 25% 55%)", fontWeight: 300 }}>
                 chandrika@alankaran.com
-              </p>
-              <p className="font-sans text-sm" style={{ color: "hsl(43 25% 55%)", fontWeight: 300 }}>
+              </a>
+              <a href="tel:+918977611886" className="block font-sans text-sm hover:underline hover:text-white transition-colors" style={{ color: "hsl(43 25% 55%)", fontWeight: 300 }}>
                 +91 89776 11886
-              </p>
-              <p className="font-sans text-sm" style={{ color: "hsl(43 25% 55%)", fontWeight: 300 }}>
+              </a>
+              <a href="tel:+919177210150" className="block font-sans text-sm hover:underline hover:text-white transition-colors" style={{ color: "hsl(43 25% 55%)", fontWeight: 300 }}>
                 +91 91772 10150
-              </p>
-              <p className="font-sans text-sm" style={{ color: "hsl(43 25% 55%)", fontWeight: 300 }}>
+              </a>
+              <a href="tel:+918885441188" className="block font-sans text-sm hover:underline hover:text-white transition-colors" style={{ color: "hsl(43 25% 55%)", fontWeight: 300 }}>
                 +91 88854 41188
-              </p>
-              <p className="font-sans text-sm" style={{ color: "hsl(43 25% 55%)", fontWeight: 300 }}>
+              </a>
+              <a href="https://maps.google.com/?q=Alankaran+Events,+Plot+no:+78,+TNGO's+Colony+Phase+2,+Financial+District,+Gachibowli,+Hyderabad,+Telangana+500046" target="_blank" rel="noopener noreferrer" className="block font-sans text-sm hover:underline hover:text-white transition-colors" style={{ color: "hsl(43 25% 55%)", fontWeight: 300 }}>
                 Financial District, Gachibowli, Hyderabad 500046
-              </p>
-              <p className="font-sans text-sm" style={{ color: "hsl(43 25% 55%)", fontWeight: 300 }}>
+              </a>
+              <p className="block font-sans text-sm" style={{ color: "hsl(43 25% 55%)", fontWeight: 300 }}>
                 Mon–Sat, 10AM–7PM IST
               </p>
               <a
@@ -160,7 +158,6 @@ export default function Footer() {
                   style={{
                     borderColor: "hsl(45 30% 25%)",
                     color: "hsl(43 25% 80%)",
-                    placeholderColor: "hsl(43 25% 45%)",
                   }}
                   data-testid="input-newsletter-email"
                 />

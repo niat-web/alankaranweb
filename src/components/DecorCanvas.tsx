@@ -102,11 +102,13 @@ function DecorScene({ mouseX, mouseY }: { mouseX: number; mouseY: number }) {
 interface DecorCanvasProps {
   mouseX?: number;
   mouseY?: number;
+  isMobile?: boolean;
 }
 
 export default function DecorCanvas({
   mouseX = 0,
   mouseY = 0,
+  isMobile = false,
 }: DecorCanvasProps) {
   const [webglOk, setWebglOk] = useState<boolean | null>(null);
 
@@ -120,8 +122,10 @@ export default function DecorCanvas({
     <Suspense fallback={null}>
       <Canvas
         camera={{ position: [0, 0, 7], fov: 45 }}
-        gl={{ antialias: true, alpha: true }}
+        gl={{ antialias: !isMobile, alpha: true, powerPreference: "high-performance" }}
         style={{ background: "transparent" }}
+        dpr={isMobile ? [0.5, 1] : [1, 1.5]}
+        performance={{ min: 0.5 }}
       >
         <DecorScene mouseX={mouseX} mouseY={mouseY} />
       </Canvas>

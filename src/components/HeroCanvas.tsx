@@ -56,8 +56,8 @@ function FloatingSphere({
   );
 }
 
-function Particles() {
-  const count = 100;
+function Particles({ isMobile }: { isMobile: boolean }) {
+  const count = isMobile ? 30 : 100;
   const positions = useMemo(() => {
     const arr = new Float32Array(count * 3);
     for (let i = 0; i < count; i++) {
@@ -66,7 +66,7 @@ function Particles() {
       arr[i * 3 + 2] = (Math.random() - 0.5) * 8;
     }
     return arr;
-  }, []);
+  }, [count]);
 
   const ref = useRef<THREE.Points>(null);
   useFrame((state) => {
@@ -98,7 +98,7 @@ function MouseLight({ mouseX, mouseY }: { mouseX: number; mouseY: number }) {
   );
 }
 
-function Scene({ mouseX, mouseY }: { mouseX: number; mouseY: number }) {
+function Scene({ mouseX, mouseY, isMobile }: { mouseX: number; mouseY: number; isMobile: boolean }) {
   return (
     <>
       <ambientLight intensity={0.4} color="#f5e6d8" />
@@ -109,7 +109,7 @@ function Scene({ mouseX, mouseY }: { mouseX: number; mouseY: number }) {
       <FloatingRing position={[0.5, 1.5, -4]} scale={1.5} speed={0.4} />
       <FloatingSphere position={[-1.5, -1, -1]} scale={0.5} />
       <FloatingSphere position={[2.5, 1, -2.5]} scale={0.35} />
-      <Particles />
+      <Particles isMobile={isMobile} />
     </>
   );
 }
@@ -117,9 +117,10 @@ function Scene({ mouseX, mouseY }: { mouseX: number; mouseY: number }) {
 interface HeroCanvasProps {
   mouseX: number;
   mouseY: number;
+  isMobile?: boolean;
 }
 
-export default function HeroCanvas({ mouseX, mouseY }: HeroCanvasProps) {
+export default function HeroCanvas({ mouseX, mouseY, isMobile = false }: HeroCanvasProps) {
   const [webglOk, setWebglOk] = useState<boolean | null>(null);
 
   useEffect(() => {
@@ -132,10 +133,12 @@ export default function HeroCanvas({ mouseX, mouseY }: HeroCanvasProps) {
     <Suspense fallback={null}>
       <Canvas
         camera={{ position: [0, 0, 8], fov: 50 }}
-        gl={{ antialias: true, alpha: true }}
+        gl={{ antialias: !isMobile, alpha: true, powerPreference: "high-performance" }}
         style={{ background: "transparent" }}
+        dpr={isMobile ? [0.5, 1] : [1, 1.5]}
+        performance={{ min: 0.5 }}
       >
-        <Scene mouseX={mouseX} mouseY={mouseY} />
+        <Scene mouseX={mouseX} mouseY={mouseY} isMobile={isMobile} />
       </Canvas>
     </Suspense>
   );

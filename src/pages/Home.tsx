@@ -47,9 +47,10 @@ const testimonials = [
 // Luxury image blocks
 function WeddingImage({ image, aspectClass = "aspect-[4/5]", label = "" }: { image: string; aspectClass?: string; label?: string }) {
   return (
-    <div className={`${aspectClass} relative overflow-hidden`} style={{ backgroundImage: `url(${image})`, backgroundSize: "cover", backgroundPosition: "center" }}>
-      <div className="absolute inset-0 flex items-end p-4">
-        {label && <span className="section-label text-white/60">{label}</span>}
+    <div className={`${aspectClass} relative overflow-hidden bg-muted`}>
+      <img src={image} alt={label || "Wedding Decor"} className="absolute inset-0 w-full h-full object-cover" loading="lazy" />
+      <div className="absolute inset-0 flex items-end p-4 z-10" style={{ background: "linear-gradient(to top, rgba(0,0,0,0.4), transparent 50%)" }}>
+        {label && <span className="section-label text-white/90">{label}</span>}
       </div>
     </div>
   );
@@ -142,13 +143,11 @@ export default function Home() {
       {/* ─── HERO ─── */}
       <section className="relative h-screen flex items-center justify-center overflow-hidden">
         {/* Canvas */}
-        {!isMobile && (
-          <div className="absolute inset-0 z-0">
-            <Suspense fallback={null}>
-              <HeroCanvas mouseX={mouseX} mouseY={mouseY} />
-            </Suspense>
-          </div>
-        )}
+        <div className="absolute inset-0 z-0">
+          <Suspense fallback={null}>
+            <HeroCanvas mouseX={mouseX} mouseY={mouseY} isMobile={isMobile} />
+          </Suspense>
+        </div>
 
         {/* Gradient overlay */}
         <div
@@ -419,14 +418,9 @@ export default function Home() {
                 setDecorMouseY((e.clientY - rect.top) / rect.height * 2 - 1);
               }}
             >
-              {!isMobile && (
-                <Suspense fallback={<div className="w-full h-full img-placeholder" />}>
-                  <DecorCanvas mouseX={decorMouseX} mouseY={decorMouseY} />
-                </Suspense>
-              )}
-              {isMobile && (
-                <div className="w-full h-full img-placeholder" />
-              )}
+              <Suspense fallback={<div className="w-full h-full img-placeholder" />}>
+                <DecorCanvas mouseX={decorMouseX} mouseY={decorMouseY} isMobile={isMobile} />
+              </Suspense>
             </div>
           </div>
         </div>
@@ -436,13 +430,25 @@ export default function Home() {
       <section className="py-12 lg:py-20 bg-muted/20">
         <div className="max-w-screen-xl mx-auto px-6 lg:px-12">
           <div className="grid grid-cols-3 gap-2 md:gap-3">
-            <div className="col-span-2 aspect-[16/9]" style={{ backgroundImage: `url(${images[1]})`, backgroundSize: "cover", backgroundPosition: "center" }} />
-            <div className="col-span-1 space-y-2 md:space-y-3">
-              <div className="aspect-square" style={{ backgroundImage: `url(${images[2]})`, backgroundSize: "cover", backgroundPosition: "center" }} />
-              <div className="aspect-square" style={{ backgroundImage: `url(${images[3]})`, backgroundSize: "cover", backgroundPosition: "center" }} />
+            {/* Row 1: wide + tall stack */}
+            <div className="col-span-2 relative overflow-hidden" style={{ aspectRatio: "16/9" }}>
+              <img src={images[1]} alt="Luxury wedding moment" className="absolute inset-0 w-full h-full object-cover" loading="lazy" />
             </div>
-            <div className="col-span-1 aspect-[3/4]" style={{ backgroundImage: `url(${images[4]})`, backgroundSize: "cover", backgroundPosition: "center" }} />
-            <div className="col-span-2 aspect-[16/10]" style={{ backgroundImage: `url(${images[0]})`, backgroundSize: "cover", backgroundPosition: "center" }} />
+            <div className="col-span-1 flex flex-col gap-2 md:gap-3">
+              <div className="relative overflow-hidden flex-1">
+                <img src={images[2]} alt="Mughal garden wedding" className="w-full h-full object-cover" loading="lazy" />
+              </div>
+              <div className="relative overflow-hidden flex-1">
+                <img src={images[3]} alt="Floral stage design" className="w-full h-full object-cover" loading="lazy" />
+              </div>
+            </div>
+            {/* Row 2: new detail image + wide */}
+            <div className="col-span-1 relative overflow-hidden" style={{ aspectRatio: "3/4" }}>
+              <img src="/images/mandap_floral_detail.png" alt="Mandap floral detail" className="absolute inset-0 w-full h-full object-cover" loading="lazy" />
+            </div>
+            <div className="col-span-2 relative overflow-hidden" style={{ aspectRatio: "16/10" }}>
+              <img src={images[0]} alt="Royal mandap" className="absolute inset-0 w-full h-full object-cover" loading="lazy" />
+            </div>
           </div>
         </div>
       </section>
@@ -496,32 +502,31 @@ export default function Home() {
             </p>
           </div>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-            {[0, 1, 2].map((i) => (
+            {[
+              "/images/cinematic_floral_wedding.png",
+              "/images/coastal_sunset_wedding.png",
+              "/images/royal_palace_reception.png",
+            ].map((src, i) => (
               <motion.div
                 key={i}
                 className="relative aspect-[4/5] overflow-hidden cursor-pointer group"
                 whileHover={{ scale: 1.02 }}
                 data-testid={`card-reel-${i}`}
               >
-                <video
-                  src={videos[i]}
-                  poster={images[(i + 3) % images.length]}
-                  className="absolute inset-0 w-full h-full object-cover"
-                  autoPlay
-                  loop
-                  muted
-                  playsInline
+                <img
+                  src={src}
+                  alt={`Cinematic wedding moment ${i + 1}`}
+                  className="absolute inset-0 w-full h-full object-cover transition-transform duration-[1.5s] ease-out group-hover:scale-110"
+                  loading="lazy"
                 />
                 <div
-                  className="absolute inset-0 flex items-center justify-center transition-opacity duration-500 opacity-100 group-hover:opacity-0"
-                  style={{ background: "hsl(150 15% 10% / 0.3)" }}
-                >
-                  <motion.div
-                    className="w-14 h-14 border-2 border-white/80 flex items-center justify-center"
-                    whileHover={{ scale: 1.1, borderColor: "hsl(45 30% 75%)" }}
-                  >
-                    <div className="w-0 h-0 border-t-8 border-b-8 border-t-transparent border-b-transparent border-l-[14px] ml-1" style={{ borderLeftColor: "white" }} />
-                  </motion.div>
+                  className="absolute inset-0 transition-opacity duration-700 opacity-0 group-hover:opacity-100"
+                  style={{ background: "linear-gradient(to top, rgba(0,0,0,0.5) 0%, transparent 40%)" }}
+                />
+                <div className="absolute inset-0 flex items-end justify-center pb-8 opacity-0 group-hover:opacity-100 transition-opacity duration-500 delay-100">
+                  <span className="font-sans text-xs uppercase tracking-widest text-white/90">
+                    Discover More
+                  </span>
                 </div>
               </motion.div>
             ))}

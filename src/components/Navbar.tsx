@@ -36,6 +36,7 @@ export default function Navbar() {
   return (
     <>
       <motion.nav
+        aria-label="Main Navigation"
         className="fixed top-0 left-0 right-0 z-50 transition-all duration-500"
         style={{
           background: scrolled
@@ -93,11 +94,13 @@ export default function Navbar() {
             </Link>
 
             <motion.button
-              className="lg:hidden p-2 text-foreground"
+              className="lg:hidden p-2 text-foreground min-w-[44px] min-h-[44px] flex items-center justify-center"
               onClick={() => setMenuOpen(!menuOpen)}
               whileTap={{ scale: 0.92 }}
               data-testid="btn-hamburger"
               aria-label="Toggle menu"
+              aria-expanded={menuOpen}
+              aria-controls="mobile-menu"
             >
               {menuOpen ? <X size={20} /> : <Menu size={20} />}
             </motion.button>
@@ -109,6 +112,7 @@ export default function Navbar() {
       <AnimatePresence>
         {menuOpen && (
           <motion.div
+            id="mobile-menu"
             className="fixed inset-0 z-40 flex flex-col justify-center items-center"
             style={{ background: "hsl(150 15% 10%)" }}
             initial={{ opacity: 0, clipPath: "circle(0% at top right)" }}
