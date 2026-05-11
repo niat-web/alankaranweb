@@ -50,12 +50,13 @@ export default function Testimonials() {
       />
       {/* Hero */}
       <section className="relative h-[55vh] flex items-end pb-20 overflow-hidden">
-        <div className="absolute inset-0" style={{ background: "linear-gradient(135deg, hsl(10 30% 84%) 0%, hsl(43 25% 88%) 50%, hsl(45 30% 80%) 100%)" }} />
-        <div className="absolute inset-0" style={{ background: "linear-gradient(to top, hsl(var(--background)) 0%, transparent 60%)" }} />
-        <div className="relative max-w-screen-xl mx-auto px-6 lg:px-12">
-          <motion.p className="section-label mb-4" initial={{ opacity: 0 }} animate={{ opacity: 1 }}>Client Love</motion.p>
-          <motion.h1 className="font-serif text-5xl lg:text-8xl leading-[0.9]" initial={{ opacity: 0, y: 40 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.2, duration: 1 }}>
-            Words of Love
+        <div className="absolute inset-0 bg-black/40 z-10" />
+        <div className="absolute inset-0 z-0" style={{ backgroundImage: `url(/images/floral_detail.webp)`, backgroundSize: "cover", backgroundPosition: "center" }} />
+        <div className="absolute inset-0 z-10" style={{ background: "radial-gradient(circle at 50% 100%, rgba(212, 175, 55, 0.3) 0%, transparent 60%), linear-gradient(to top, rgba(5,5,5,1) 0%, rgba(5,5,5,0.2) 50%, rgba(5,5,5,0.6) 100%)" }} />
+        <div className="relative max-w-screen-xl mx-auto px-6 lg:px-12 z-20">
+          <motion.p className="section-label mb-4 text-gold" initial={{ opacity: 0 }} animate={{ opacity: 1 }}>Client Love</motion.p>
+          <motion.h1 className="font-serif text-5xl lg:text-8xl leading-[0.9] text-white" initial={{ opacity: 0, y: 40 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.2, duration: 1 }}>
+            Words of <em className="not-italic text-gold-gradient">Love</em>
           </motion.h1>
         </div>
       </section>
@@ -73,8 +74,7 @@ export default function Testimonials() {
           {testimonials.map((t, i) => (
             <motion.div
               key={t.client}
-              className="p-8 border border-gold/40"
-              style={{ background: i % 2 === 0 ? "hsl(var(--secondary) / 0.3)" : "hsl(var(--muted) / 0.3)" }}
+              className="glass-card p-8 relative hover:border-gold/50 transition-colors group"
               initial={{ opacity: 0, y: 40 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
@@ -83,27 +83,37 @@ export default function Testimonials() {
               data-testid={`testimonial-card-${i}`}
             >
               {/* Gold quote mark */}
-              <div className="font-serif text-7xl leading-none mb-4" style={{ color: "hsl(45 30% 68%)", fontFamily: "Georgia, serif" }}>
+              <div className="font-serif text-7xl leading-none mb-4 text-gold/40 transition-colors group-hover:text-gold/60" style={{ fontFamily: "Georgia, serif" }}>
                 &ldquo;
+              </div>
+              <div className="flex gap-1 mb-4 text-gold">
+                {[...Array(5)].map((_, i) => <span key={i}>★</span>)}
               </div>
               <p className="font-sans text-sm font-light leading-relaxed text-foreground mb-8" style={{ lineHeight: "1.9" }}>
                 {t.quote}
               </p>
-              <div className="h-px mb-5" style={{ background: "hsl(45 30% 78%)" }} />
-              <p className="font-serif text-base mb-1">{t.client}</p>
-              <p className="section-label mb-0.5">{t.location}</p>
-              <p className="font-sans text-xs font-light text-muted-foreground">{t.date}</p>
+              <div className="h-px mb-5 bg-gold/20" />
+              <div className="flex items-center gap-4">
+                <div className="w-12 h-12 rounded-full border border-gold flex items-center justify-center text-gold font-serif text-lg">
+                  {t.client.charAt(0)}
+                </div>
+                <div>
+                  <p className="font-serif text-base mb-1 text-white">{t.client}</p>
+                  <p className="section-label mb-0.5 text-gold/80">{t.location}</p>
+                  <p className="font-sans text-xs font-light text-muted-foreground">{t.date}</p>
+                </div>
+              </div>
             </motion.div>
           ))}
         </div>
 
         {/* CTA */}
-        <div className="mt-24 py-20 text-center border-t border-border/40">
-          <p className="section-label mb-4">Begin Your Story</p>
-          <h2 className="font-serif text-4xl lg:text-5xl mb-6">Ready to become part of the Alankaran story?</h2>
+        <div className="mt-24 py-20 text-center border-t border-gold/10">
+          <p className="section-label mb-4 text-gold">Begin Your Story</p>
+          <h2 className="font-serif text-4xl lg:text-5xl mb-6 text-white">Ready to become part of the Alankaran story?</h2>
           <motion.a href="/contact">
             <motion.button
-              className="px-10 py-4 bg-primary text-primary-foreground section-label"
+              className="px-10 py-4 bg-gold text-background section-label hover:bg-gold/90 hover:gold-glow transition-all"
               whileHover={{ scale: 1.03 }}
               data-testid="btn-testimonials-contact"
             >

@@ -51,17 +51,12 @@ export default function About() {
       />
       {/* Hero */}
       <section className="relative h-[70vh] flex items-end pb-20 overflow-hidden">
-        <div
-          className="absolute inset-0"
-          style={{ backgroundImage: `url(${images[0]})`, backgroundSize: "cover", backgroundPosition: "center" }}
-        />
-        <div
-          className="absolute inset-0"
-          style={{ background: "linear-gradient(to top, hsl(var(--background)) 0%, hsl(var(--background) / 0.2) 60%, transparent 100%)" }}
-        />
-        <div className="relative max-w-screen-xl mx-auto px-6 lg:px-12">
+        <div className="absolute inset-0 bg-black/40 z-10" />
+        <div className="absolute inset-0 z-0" style={{ backgroundImage: `url(${images[0]})`, backgroundSize: "cover", backgroundPosition: "center" }} />
+        <div className="absolute inset-0 z-10" style={{ background: "radial-gradient(circle at 50% 100%, rgba(212, 175, 55, 0.3) 0%, transparent 60%), linear-gradient(to top, rgba(5,5,5,1) 0%, rgba(5,5,5,0.2) 50%, rgba(5,5,5,0.6) 100%)" }} />
+        <div className="relative max-w-screen-xl mx-auto px-6 lg:px-12 z-20">
           <motion.p
-            className="section-label mb-4"
+            className="section-label mb-4 text-gold"
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8 }}
@@ -69,7 +64,7 @@ export default function About() {
             About Alankaran
           </motion.p>
           <motion.h1
-            className="font-serif text-5xl lg:text-8xl leading-[0.9] tracking-tight"
+            className="font-serif text-5xl lg:text-8xl leading-[0.9] tracking-tight text-white"
             initial={{ opacity: 0, y: 40 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 1, delay: 0.2 }}
@@ -83,10 +78,10 @@ export default function About() {
         {/* Brand Story */}
         <section className="py-24 lg:py-32 grid grid-cols-1 lg:grid-cols-2 gap-16">
           <div>
-            <p className="section-label mb-6 gsap-reveal">Origin</p>
-            <h2 className="font-serif text-4xl lg:text-5xl leading-tight mb-8 gsap-reveal">
+            <p className="section-label mb-6 gsap-reveal text-gold">Origin</p>
+            <h2 className="font-serif text-4xl lg:text-5xl leading-tight mb-8 gsap-reveal text-white">
               Born from the grandeur of<br />
-              <em className="not-italic" style={{ color: "hsl(350 25% 38%)" }}>royal Indian celebrations</em>
+              <em className="not-italic text-gold-gradient">royal Indian celebrations</em>
             </h2>
             <p className="font-sans font-light text-muted-foreground leading-relaxed gsap-reveal text-sm mb-6">
               Founded at the intersection of Indian heritage and contemporary editorial beauty, Alankaran has redefined luxury wedding celebrations across India and beyond. What began as a singular vision — to restore the grandeur of royal Indian weddings for the modern age — has grown into one of the country's most coveted wedding design studios.
@@ -105,15 +100,16 @@ export default function About() {
         </section>
 
         {/* Divider */}
-        <div className="h-px" style={{ background: "hsl(45 30% 80%)" }} />
+        <div className="h-px bg-gold/10" />
 
         {/* Philosophy */}
-        <section className="py-24 lg:py-32 text-center">
-          <p className="section-label mb-6 gsap-reveal">Our Philosophy</p>
-          <blockquote className="font-serif text-3xl lg:text-5xl leading-tight max-w-4xl mx-auto gsap-reveal">
+        <section className="py-24 lg:py-32 text-center relative overflow-hidden">
+          <div className="absolute inset-0 bg-[radial-gradient(circle_at_50%_50%,rgba(212,175,55,0.05),transparent_70%)]" />
+          <p className="section-label mb-6 gsap-reveal text-gold relative z-10">Our Philosophy</p>
+          <blockquote className="font-serif text-3xl lg:text-5xl leading-tight max-w-4xl mx-auto gsap-reveal text-white relative z-10">
             &ldquo;We don&rsquo;t decorate spaces &mdash; we compose experiences.&rdquo;
           </blockquote>
-          <p className="font-sans font-light text-muted-foreground mt-8 max-w-2xl mx-auto text-sm leading-relaxed gsap-reveal">
+          <p className="font-sans font-light text-muted-foreground mt-8 max-w-2xl mx-auto text-sm leading-relaxed gsap-reveal relative z-10">
             Every floral arrangement, every drape of silk, every placement of candlelight is an intentional creative act. We believe that great wedding design should be felt as much as it is seen — in the warmth of a room, in the scent of jasmine, in the hush before a ceremony begins.
           </p>
         </section>
@@ -123,12 +119,12 @@ export default function About() {
           {values.map((v, i) => (
             <motion.div
               key={v.title}
-              className="p-8 border border-gold/40 gsap-reveal"
+              className="glass-card p-8 gsap-reveal group"
               whileHover={{ y: -4 }}
               data-testid={`card-value-${i}`}
             >
-              <div className="h-px mb-6" style={{ background: "hsl(45 30% 75%)" }} />
-              <h3 className="font-serif text-xl mb-3">{v.title}</h3>
+              <div className="h-px mb-6 bg-gold/20 group-hover:bg-gold/40 transition-colors" />
+              <h3 className="font-serif text-xl mb-3 text-white">{v.title}</h3>
               <p className="font-sans text-sm font-light text-muted-foreground leading-relaxed">{v.body}</p>
             </motion.div>
           ))}
@@ -136,10 +132,12 @@ export default function About() {
 
         {/* Heritage */}
         <section className="py-16 mb-24 grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
-          <div className="aspect-[3/4]" style={{ backgroundImage: `url(${images[3]})`, backgroundSize: "cover", backgroundPosition: "center" }} />
+          <div className="aspect-[3/4] overflow-hidden glass-card p-2">
+            <div className="w-full h-full" style={{ backgroundImage: `url(${images[3]})`, backgroundSize: "cover", backgroundPosition: "center" }} />
+          </div>
           <div>
-            <p className="section-label mb-6 gsap-reveal">Heritage</p>
-            <h2 className="font-serif text-4xl lg:text-5xl leading-tight mb-6 gsap-reveal">
+            <p className="section-label mb-6 gsap-reveal text-gold">Heritage</p>
+            <h2 className="font-serif text-4xl lg:text-5xl leading-tight mb-6 gsap-reveal text-white">
               Rooted in centuries<br />of Indian craft tradition
             </h2>
             <p className="font-sans font-light text-muted-foreground text-sm leading-relaxed mb-6 gsap-reveal">
@@ -152,20 +150,22 @@ export default function About() {
         </section>
 
         {/* Founder */}
-        <section className="py-16 mb-24 border-t border-border/40 pt-24">
+        <section className="py-16 mb-24 border-t border-gold/10 pt-24">
           <div className="grid grid-cols-1 lg:grid-cols-3 gap-12">
-            <div className="aspect-[3/4]" style={{ backgroundImage: `url(${images[4]})`, backgroundSize: "cover", backgroundPosition: "center" }} />
+            <div className="aspect-[3/4] glass-card p-2">
+              <div className="w-full h-full" style={{ backgroundImage: `url(${images[4]})`, backgroundSize: "cover", backgroundPosition: "center" }} />
+            </div>
             <div className="lg:col-span-2 flex flex-col justify-center">
-              <p className="section-label mb-4 gsap-reveal">Creative Director</p>
-              <h2 className="font-serif text-4xl lg:text-5xl mb-6 gsap-reveal">Priya Sharma</h2>
+              <p className="section-label mb-4 gsap-reveal text-gold">Creative Director</p>
+              <h2 className="font-serif text-4xl lg:text-5xl mb-6 gsap-reveal text-white">Priya Sharma</h2>
               <p className="font-sans font-light text-muted-foreground text-sm leading-relaxed mb-6 gsap-reveal">
                 With over fifteen years devoted to the art of celebration, Priya Sharma founded Alankaran with a singular conviction: that a wedding should be indistinguishable from great art. Trained in art direction and with roots in classical Indian design, she brings an editorial precision and emotional depth to every project.
               </p>
               <p className="font-sans font-light text-muted-foreground text-sm leading-relaxed mb-8 gsap-reveal">
                 Her work has been featured in Vogue India, Harper's Bazaar Bride, and Architectural Digest. She has designed weddings across Udaipur, Jaipur, Mumbai, Goa, and destinations including London, Dubai, and the Maldives.
               </p>
-              <div className="h-px mb-6" style={{ background: "hsl(45 30% 80%)" }} />
-              <p className="font-serif text-lg italic text-muted-foreground gsap-reveal">
+              <div className="h-px mb-6 bg-gold/20" />
+              <p className="font-serif text-lg italic text-gold/80 gsap-reveal">
                 &ldquo;Every couple deserves a wedding that feels like the most beautiful version of themselves.&rdquo;
               </p>
             </div>
@@ -174,12 +174,12 @@ export default function About() {
       </div>
 
       {/* CTA */}
-      <div className="py-20 text-center" style={{ background: "hsl(43 25% 93%)" }}>
-        <p className="section-label mb-4">Ready to Begin?</p>
-        <h3 className="font-serif text-4xl mb-8">Let&rsquo;s craft your story together.</h3>
+      <div className="py-24 text-center border-t border-gold/10 bg-black">
+        <p className="section-label mb-4 text-gold">Ready to Begin?</p>
+        <h3 className="font-serif text-4xl mb-8 text-white">Let&rsquo;s craft your story together.</h3>
         <Link href="/contact">
           <motion.button
-            className="px-10 py-4 bg-primary text-primary-foreground section-label"
+            className="px-10 py-4 bg-gold text-background section-label hover:bg-gold/90 hover:gold-glow transition-all"
             whileHover={{ scale: 1.03 }}
             data-testid="btn-about-contact"
           >

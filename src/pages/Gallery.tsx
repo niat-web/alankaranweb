@@ -55,12 +55,13 @@ export default function Gallery() {
       />
       {/* Hero */}
       <section className="relative h-[55vh] flex items-end pb-20 overflow-hidden">
-        <div className="absolute inset-0" style={{ background: "linear-gradient(160deg, hsl(43 25% 88%) 0%, hsl(45 30% 80%) 50%, hsl(10 30% 82%) 100%)" }} />
-        <div className="absolute inset-0" style={{ background: "linear-gradient(to top, hsl(var(--background)) 0%, transparent 60%)" }} />
-        <div className="relative max-w-screen-xl mx-auto px-6 lg:px-12">
-          <motion.p className="section-label mb-4" initial={{ opacity: 0 }} animate={{ opacity: 1 }}>Portfolio</motion.p>
-          <motion.h1 className="font-serif text-5xl lg:text-8xl leading-[0.9]" initial={{ opacity: 0, y: 40 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.2, duration: 1 }}>
-            A Visual Anthology
+        <div className="absolute inset-0 bg-black/40 z-10" />
+        <div className="absolute inset-0 z-0" style={{ backgroundImage: `url(${images[3]})`, backgroundSize: "cover", backgroundPosition: "center" }} />
+        <div className="absolute inset-0 z-10" style={{ background: "radial-gradient(circle at 50% 100%, rgba(212, 175, 55, 0.3) 0%, transparent 60%), linear-gradient(to top, rgba(5,5,5,1) 0%, rgba(5,5,5,0.2) 50%, rgba(5,5,5,0.6) 100%)" }} />
+        <div className="relative max-w-screen-xl mx-auto px-6 lg:px-12 z-20">
+          <motion.p className="section-label mb-4 text-gold" initial={{ opacity: 0 }} animate={{ opacity: 1 }}>Portfolio</motion.p>
+          <motion.h1 className="font-serif text-5xl lg:text-8xl leading-[0.9] text-white" initial={{ opacity: 0, y: 40 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.2, duration: 1 }}>
+            A Visual <em className="not-italic text-gold-gradient">Anthology</em>
           </motion.h1>
         </div>
       </section>
@@ -72,12 +73,7 @@ export default function Gallery() {
             <motion.button
               key={cat}
               onClick={() => setActiveCategory(cat)}
-              className="px-5 py-2.5 border section-label transition-colors"
-              style={{
-                borderColor: activeCategory === cat ? "hsl(var(--primary))" : "hsl(var(--border))",
-                background: activeCategory === cat ? "hsl(var(--primary))" : "transparent",
-                color: activeCategory === cat ? "hsl(var(--primary-foreground))" : "hsl(var(--foreground))",
-              }}
+              className={`px-5 py-2.5 border section-label transition-colors hover:border-gold/60 ${activeCategory === cat ? "border-gold bg-gold text-background" : "border-gold/20 text-muted-foreground hover:text-gold"}`}
               whileHover={{ scale: 1.02 }}
               whileTap={{ scale: 0.98 }}
               data-testid={`filter-${cat.toLowerCase().replace(/\s+/g, "-")}`}
@@ -109,12 +105,11 @@ export default function Gallery() {
                 transition={{ delay: idx * 0.04, duration: 0.5 }}
                 data-testid={`gallery-item-${item.id}`}
               >
-                <div className="w-full h-full relative">
+                <div className="w-full h-full relative border border-transparent group-hover:border-gold/50 transition-colors duration-500">
                   <div
-                    className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity flex items-end p-4"
-                    style={{ background: "linear-gradient(to top, hsl(150 15% 10% / 0.7) 0%, transparent 60%)" }}
+                    className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-500 flex items-end p-4 bg-gradient-to-t from-black via-black/50 to-transparent"
                   >
-                    <p className="font-sans text-xs text-white font-light">{item.label}</p>
+                    <p className="font-sans text-xs text-gold font-light">{item.label}</p>
                   </div>
                 </div>
               </motion.div>
@@ -128,7 +123,7 @@ export default function Gallery() {
         {lightboxIndex !== null && (
           <motion.div
             className="fixed inset-0 z-50 flex items-center justify-center"
-            style={{ background: "hsl(150 15% 8% / 0.95)" }}
+            style={{ background: "rgba(5, 5, 5, 0.98)" }}
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}

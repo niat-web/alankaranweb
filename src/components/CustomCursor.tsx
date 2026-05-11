@@ -62,8 +62,8 @@ export default function CustomCursor() {
           y: cursorY,
           translateX: "-50%",
           translateY: "-50%",
-          backgroundColor: isHovering ? "hsl(45 30% 75% / 0.5)" : "hsl(45 30% 55%)",
-          mixBlendMode: "difference"
+          backgroundColor: isHovering ? "rgba(212, 175, 55, 0.4)" : "#D4AF37",
+          mixBlendMode: isHovering ? "normal" : "difference"
         }}
         animate={{
           scale: isHovering ? 2.5 : 1,

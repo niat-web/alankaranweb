@@ -26,19 +26,16 @@ const queryClient = new QueryClient();
 function PageLoader() {
   return (
     <div
-      className="min-h-screen flex items-center justify-center"
-      style={{ background: "hsl(43 25% 96%)" }}
+      className="min-h-screen flex items-center justify-center bg-black"
     >
       <div className="text-center">
         <p
-          className="font-serif text-3xl tracking-[0.15em]"
-          style={{ color: "hsl(150 15% 20%)" }}
+          className="font-serif text-3xl tracking-[0.15em] text-gold-gradient"
         >
           ALANKARAN
         </p>
         <div
-          className="h-px w-16 mx-auto mt-4"
-          style={{ background: "hsl(45 30% 65%)", animation: "pulse 1.5s ease-in-out infinite" }}
+          className="h-px w-16 mx-auto mt-4 bg-gold animate-pulse"
         />
       </div>
     </div>

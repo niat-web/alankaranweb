@@ -5,8 +5,7 @@ import { Calendar, CheckSquare } from "lucide-react";
 const sources = ["A Friend", "Instagram", "Facebook", "Blog or Magazine"];
 
 const inputBase =
-  "w-full bg-transparent border-b font-sans font-light text-sm placeholder-transparent focus:outline-none transition-colors duration-300 py-3";
-const borderStyle = { borderColor: "hsl(42 47% 55% / 0.25)" };
+  "w-full bg-transparent border-b border-gold/30 font-sans font-light text-sm placeholder-transparent focus:outline-none focus:border-gold transition-colors duration-300 py-3 text-white";
 
 export default function Consultation() {
   const [form, setForm] = useState({
@@ -45,52 +44,39 @@ export default function Consultation() {
       <div className="grid grid-cols-1 lg:grid-cols-2 min-h-[700px]">
         {/* Left: luxury image panel */}
         <div
-          className="relative hidden lg:block"
-          style={{
-            background:
-              "linear-gradient(135deg, hsl(43 25% 18%) 0%, hsl(350 25% 22%) 40%, hsl(45 30% 20%) 100%)",
-          }}
+          className="relative hidden lg:block bg-luxury-gradient"
         >
           {/* Decorative elements */}
-          <div className="absolute inset-0 flex items-center justify-center">
+          <div className="absolute inset-0 flex items-center justify-center z-10">
             <div className="text-center px-12">
               <div
-                className="font-serif text-7xl mb-6 leading-none"
-                style={{ color: "hsl(45 30% 45%)" }}
+                className="font-serif text-7xl mb-6 leading-none text-gold"
               >
                 ✦
               </div>
               <p
-                className="font-serif text-3xl lg:text-4xl leading-tight mb-6"
-                style={{ color: "hsl(43 25% 88%)" }}
+                className="font-serif text-3xl lg:text-4xl leading-tight mb-6 text-white"
               >
                 Your celebration begins with a single conversation.
               </p>
               <div
-                className="h-px w-16 mx-auto mb-6"
-                style={{ background: "hsl(45 30% 45%)" }}
+                className="h-px w-16 mx-auto mb-6 bg-gold"
               />
               <p
-                className="font-sans font-light text-sm leading-relaxed"
-                style={{ color: "hsl(43 25% 60%)" }}
+                className="font-sans font-light text-sm leading-relaxed text-muted-foreground"
               >
                 Share your vision and we will begin crafting something extraordinary — with the same care and devotion we bring to every celebration.
               </p>
             </div>
           </div>
           <div
-            className="absolute inset-0"
-            style={{
-              background:
-                "linear-gradient(to right, transparent 60%, hsl(0 0% 7% / 0.6) 100%)",
-            }}
+            className="absolute inset-0 bg-black/40"
           />
         </div>
 
         {/* Right: form panel */}
         <div
-          className="relative flex flex-col justify-center px-6 md:px-12 xl:px-16 py-20"
-          style={{ background: "hsl(0 0% 7%)" }}
+          className="relative flex flex-col justify-center px-6 md:px-12 xl:px-16 py-20 bg-black"
         >
           {/* Heading */}
           <div className="mb-12">
@@ -98,8 +84,7 @@ export default function Consultation() {
               initial={{ opacity: 0, y: 16 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
-              className="font-sans text-xs uppercase tracking-widest mb-4"
-              style={{ color: "hsl(45 30% 55%)" }}
+              className="font-sans text-xs uppercase tracking-widest mb-4 text-gold"
             >
               Begin Your Story
             </motion.p>
@@ -108,8 +93,7 @@ export default function Consultation() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ delay: 0.1 }}
-              className="font-serif text-3xl lg:text-4xl"
-              style={{ color: "hsl(43 25% 92%)" }}
+              className="font-serif text-3xl lg:text-4xl text-white"
             >
               Request a Consultation
             </motion.h2>
@@ -123,20 +107,17 @@ export default function Consultation() {
               data-testid="consultation-success"
             >
               <div
-                className="font-serif text-5xl mb-6"
-                style={{ color: "hsl(45 30% 55%)" }}
+                className="font-serif text-5xl mb-6 text-gold"
               >
                 ✦
               </div>
               <h3
-                className="font-serif text-3xl mb-4"
-                style={{ color: "hsl(43 25% 92%)" }}
+                className="font-serif text-3xl mb-4 text-white"
               >
                 Thank You
               </h3>
               <p
-                className="font-sans font-light text-sm leading-relaxed max-w-sm mx-auto"
-                style={{ color: "hsl(43 25% 65%)" }}
+                className="font-sans font-light text-sm leading-relaxed max-w-sm mx-auto text-muted-foreground"
               >
                 We have received your enquiry and will be in touch within 24
                 hours to begin crafting your celebration.
@@ -153,8 +134,7 @@ export default function Consultation() {
               data-testid="form-consultation"
             >
               <p
-                className="font-sans text-xs uppercase tracking-widest"
-                style={{ color: "hsl(43 25% 40%)" }}
+                className="font-sans text-xs uppercase tracking-widest text-muted-foreground"
               >
                 * indicates required fields
               </p>
@@ -163,8 +143,7 @@ export default function Consultation() {
               <div className="relative pt-5">
                 <label
                   htmlFor="c-name"
-                  className="absolute top-0 left-0 font-sans text-xs uppercase tracking-widest"
-                  style={{ color: "hsl(45 30% 55%)" }}
+                  className="absolute top-0 left-0 font-sans text-xs uppercase tracking-widest text-gold"
                 >
                   Your Name *
                 </label>
@@ -175,7 +154,6 @@ export default function Consultation() {
                   value={form.name}
                   onChange={(e) => setForm({ ...form, name: e.target.value })}
                   className={inputBase}
-                  style={{ ...borderStyle, color: "hsl(43 25% 90%)" }}
                   placeholder="Your Name"
                   data-testid="input-c-name"
                 />
@@ -186,8 +164,7 @@ export default function Consultation() {
                 <div className="relative pt-5">
                   <label
                     htmlFor="c-company"
-                    className="absolute top-0 left-0 font-sans text-xs uppercase tracking-widest"
-                    style={{ color: "hsl(45 30% 55%)" }}
+                    className="absolute top-0 left-0 font-sans text-xs uppercase tracking-widest text-gold"
                   >
                     Company
                   </label>
@@ -197,7 +174,6 @@ export default function Consultation() {
                     value={form.company}
                     onChange={(e) => setForm({ ...form, company: e.target.value })}
                     className={inputBase}
-                    style={{ ...borderStyle, color: "hsl(43 25% 90%)" }}
                     placeholder="Company"
                     data-testid="input-c-company"
                   />
@@ -205,8 +181,7 @@ export default function Consultation() {
                 <div className="relative pt-5">
                   <label
                     htmlFor="c-designation"
-                    className="absolute top-0 left-0 font-sans text-xs uppercase tracking-widest"
-                    style={{ color: "hsl(45 30% 55%)" }}
+                    className="absolute top-0 left-0 font-sans text-xs uppercase tracking-widest text-gold"
                   >
                     Designation
                   </label>
@@ -216,7 +191,6 @@ export default function Consultation() {
                     value={form.designation}
                     onChange={(e) => setForm({ ...form, designation: e.target.value })}
                     className={inputBase}
-                    style={{ ...borderStyle, color: "hsl(43 25% 90%)" }}
                     placeholder="Designation"
                     data-testid="input-c-designation"
                   />
@@ -228,8 +202,7 @@ export default function Consultation() {
                 <div className="relative pt-5">
                   <label
                     htmlFor="c-phone"
-                    className="absolute top-0 left-0 font-sans text-xs uppercase tracking-widest"
-                    style={{ color: "hsl(45 30% 55%)" }}
+                    className="absolute top-0 left-0 font-sans text-xs uppercase tracking-widest text-gold"
                   >
                     Phone *
                   </label>
@@ -240,7 +213,6 @@ export default function Consultation() {
                     value={form.phone}
                     onChange={(e) => setForm({ ...form, phone: e.target.value })}
                     className={inputBase}
-                    style={{ ...borderStyle, color: "hsl(43 25% 90%)" }}
                     placeholder="Phone"
                     data-testid="input-c-phone"
                   />
@@ -248,8 +220,7 @@ export default function Consultation() {
                 <div className="relative pt-5">
                   <label
                     htmlFor="c-email"
-                    className="absolute top-0 left-0 font-sans text-xs uppercase tracking-widest"
-                    style={{ color: "hsl(45 30% 55%)" }}
+                    className="absolute top-0 left-0 font-sans text-xs uppercase tracking-widest text-gold"
                   >
                     Email *
                   </label>
@@ -260,7 +231,6 @@ export default function Consultation() {
                     value={form.email}
                     onChange={(e) => setForm({ ...form, email: e.target.value })}
                     className={inputBase}
-                    style={{ ...borderStyle, color: "hsl(43 25% 90%)" }}
                     placeholder="Email"
                     data-testid="input-c-email"
                   />
@@ -270,8 +240,7 @@ export default function Consultation() {
               {/* How did you hear */}
               <div>
                 <p
-                  className="font-sans text-xs uppercase tracking-widest mb-4"
-                  style={{ color: "hsl(45 30% 55%)" }}
+                  className="font-sans text-xs uppercase tracking-widest mb-4 text-gold"
                 >
                   Where did you hear about us?
                 </p>
@@ -285,30 +254,25 @@ export default function Consultation() {
                       data-testid={`checkbox-source-${src.toLowerCase().replace(/\s+/g, "-")}`}
                     >
                       <span
-                        className="flex-shrink-0 w-4 h-4 border flex items-center justify-center transition-colors duration-200"
-                        style={{
-                          borderColor: form.sources.includes(src)
-                            ? "hsl(45 30% 55%)"
-                            : "hsl(45 30% 30%)",
-                          background: form.sources.includes(src)
-                            ? "hsl(45 30% 55% / 0.15)"
-                            : "transparent",
-                        }}
+                        className={`flex-shrink-0 w-4 h-4 border flex items-center justify-center transition-colors duration-200 ${
+                          form.sources.includes(src)
+                            ? "border-gold bg-gold/10"
+                            : "border-gold/30 bg-transparent"
+                        }`}
                       >
                         {form.sources.includes(src) && (
                           <CheckSquare
                             size={10}
-                            style={{ color: "hsl(45 30% 65%)" }}
+                            className="text-gold"
                           />
                         )}
                       </span>
                       <span
-                        className="font-sans font-light text-sm transition-colors"
-                        style={{
-                          color: form.sources.includes(src)
-                            ? "hsl(43 25% 90%)"
-                            : "hsl(43 25% 55%)",
-                        }}
+                        className={`font-sans font-light text-sm transition-colors ${
+                          form.sources.includes(src)
+                            ? "text-white"
+                            : "text-muted-foreground"
+                        }`}
                       >
                         {src}
                       </span>
@@ -321,21 +285,20 @@ export default function Consultation() {
               <div className="relative pt-5">
                 <label
                   htmlFor="c-date"
-                  className="absolute top-0 left-0 font-sans text-xs uppercase tracking-widest"
-                  style={{ color: "hsl(45 30% 55%)" }}
+                  className="absolute top-0 left-0 font-sans text-xs uppercase tracking-widest text-gold"
                 >
                   Event Date *
                 </label>
-                <div className="flex items-center gap-3 border-b pb-3" style={borderStyle}>
-                  <Calendar size={14} style={{ color: "hsl(45 30% 45%)" }} />
+                <div className="flex items-center gap-3 border-b border-gold/30 pb-3">
+                  <Calendar size={14} className="text-gold" />
                   <input
                     type="date"
                     id="c-date"
                     required
                     value={form.date}
                     onChange={(e) => setForm({ ...form, date: e.target.value })}
-                    className="bg-transparent font-sans font-light text-sm focus:outline-none flex-1"
-                    style={{ colorScheme: "dark", color: "hsl(43 25% 80%)" }}
+                    className="bg-transparent font-sans font-light text-sm focus:outline-none flex-1 text-white"
+                    style={{ colorScheme: "dark" }}
                     data-testid="input-c-date"
                   />
                 </div>
@@ -345,8 +308,7 @@ export default function Consultation() {
               <div className="relative pt-5">
                 <label
                   htmlFor="c-guests"
-                  className="absolute top-0 left-0 font-sans text-xs uppercase tracking-widest"
-                  style={{ color: "hsl(45 30% 55%)" }}
+                  className="absolute top-0 left-0 font-sans text-xs uppercase tracking-widest text-gold"
                 >
                   Approximate Guest Count
                 </label>
@@ -356,7 +318,6 @@ export default function Consultation() {
                   value={form.guests}
                   onChange={(e) => setForm({ ...form, guests: e.target.value })}
                   className={inputBase}
-                  style={{ ...borderStyle, color: "hsl(43 25% 90%)" }}
                   placeholder="e.g. 300–500 guests"
                   data-testid="input-c-guests"
                 />
@@ -366,8 +327,7 @@ export default function Consultation() {
               <div className="relative pt-5">
                 <label
                   htmlFor="c-event"
-                  className="absolute top-0 left-0 font-sans text-xs uppercase tracking-widest"
-                  style={{ color: "hsl(45 30% 55%)" }}
+                  className="absolute top-0 left-0 font-sans text-xs uppercase tracking-widest text-gold"
                 >
                   Tell us about your event *
                 </label>
@@ -377,11 +337,7 @@ export default function Consultation() {
                   rows={4}
                   value={form.event}
                   onChange={(e) => setForm({ ...form, event: e.target.value })}
-                  className="w-full bg-transparent border font-sans font-light text-sm focus:outline-none transition-colors duration-300 p-4 resize-none mt-1"
-                  style={{
-                    borderColor: "hsl(45 30% 25%)",
-                    color: "hsl(43 25% 85%)",
-                  }}
+                  className="w-full bg-transparent border border-gold/30 font-sans font-light text-sm focus:outline-none focus:border-gold transition-colors duration-300 p-4 resize-none mt-1 text-white"
                   placeholder="The number and kind of functions you're planning, venues, style, anything you'd like us to know..."
                   data-testid="textarea-c-event"
                 />
@@ -390,12 +346,8 @@ export default function Consultation() {
               {/* Submit */}
               <motion.button
                 type="submit"
-                className="w-full py-4 font-sans text-xs uppercase tracking-widest transition-colors"
-                style={{
-                  background: "hsl(45 30% 45%)",
-                  color: "hsl(150 15% 10%)",
-                }}
-                whileHover={{ background: "hsl(45 30% 55%)" }}
+                className="w-full py-4 font-sans text-xs uppercase tracking-widest transition-all bg-gold text-background hover:bg-gold/90 hover:gold-glow"
+                whileHover={{ scale: 1.01 }}
                 whileTap={{ scale: 0.98 }}
                 data-testid="btn-consultation-submit"
               >

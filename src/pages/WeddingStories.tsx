@@ -59,12 +59,13 @@ export default function WeddingStories() {
       />
       {/* Hero */}
       <section className="relative h-[65vh] flex items-end pb-20 overflow-hidden">
-        <div className="absolute inset-0" style={{ backgroundImage: `url(${images[0]})`, backgroundSize: "cover", backgroundPosition: "center" }} />
-        <div className="absolute inset-0" style={{ background: "linear-gradient(to top, hsl(var(--background)) 0%, transparent 60%)" }} />
-        <div className="relative max-w-screen-xl mx-auto px-6 lg:px-12">
-          <motion.p className="section-label mb-4" initial={{ opacity: 0 }} animate={{ opacity: 1 }}>Real Weddings</motion.p>
-          <motion.h1 className="font-serif text-5xl lg:text-8xl leading-[0.9]" initial={{ opacity: 0, y: 40 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.2, duration: 1 }}>
-            Celebrations<br />That Live Forever
+        <div className="absolute inset-0 bg-black/40 z-10" />
+        <div className="absolute inset-0 z-0" style={{ backgroundImage: `url(${images[0]})`, backgroundSize: "cover", backgroundPosition: "center" }} />
+        <div className="absolute inset-0 z-10" style={{ background: "radial-gradient(circle at 50% 100%, rgba(212, 175, 55, 0.3) 0%, transparent 60%), linear-gradient(to top, rgba(5,5,5,1) 0%, rgba(5,5,5,0.2) 50%, rgba(5,5,5,0.6) 100%)" }} />
+        <div className="relative max-w-screen-xl mx-auto px-6 lg:px-12 z-20">
+          <motion.p className="section-label mb-4 text-gold" initial={{ opacity: 0 }} animate={{ opacity: 1 }}>Real Weddings</motion.p>
+          <motion.h1 className="font-serif text-5xl lg:text-8xl leading-[0.9] text-white" initial={{ opacity: 0, y: 40 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.2, duration: 1 }}>
+            Celebrations<br />That Live <em className="not-italic text-gold-gradient">Forever</em>
           </motion.h1>
         </div>
       </section>
@@ -76,8 +77,8 @@ export default function WeddingStories() {
             {/* Header */}
             <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-start mb-12">
               <div>
-                <p className="section-label mb-4">{s.date} — {s.location}</p>
-                <h2 className="font-serif text-4xl lg:text-6xl mb-4">
+                <p className="section-label mb-4 text-gold">{s.date} — {s.location}</p>
+                <h2 className="font-serif text-4xl lg:text-6xl mb-4 text-white">
                   <motion.span
                     initial={{ opacity: 0, y: 30 }}
                     whileInView={{ opacity: 1, y: 0 }}
@@ -87,19 +88,21 @@ export default function WeddingStories() {
                     {s.couple}
                   </motion.span>
                 </h2>
-                <div className="flex gap-4">
+                <div className="flex gap-4 mt-8">
                   <div>
-                    <p className="section-label mb-1">Theme</p>
-                    <p className="font-sans text-sm font-light">{s.theme}</p>
+                    <p className="section-label mb-1 text-gold/80">Theme</p>
+                    <p className="font-sans text-sm font-light text-muted-foreground">{s.theme}</p>
                   </div>
-                  <div className="w-px" style={{ background: "hsl(45 30% 80%)" }} />
+                  <div className="w-px bg-gold/20" />
                   <div>
-                    <p className="section-label mb-1">Palette</p>
-                    <p className="font-sans text-sm font-light">{s.color}</p>
+                    <p className="section-label mb-1 text-gold/80">Palette</p>
+                    <p className="font-sans text-sm font-light text-muted-foreground">{s.color}</p>
                   </div>
                 </div>
               </div>
-              <div className="aspect-[16/9]" style={{ backgroundImage: `url(${images[i % images.length]})`, backgroundSize: "cover", backgroundPosition: "center" }} />
+              <div className="overflow-hidden group glass-card">
+                <div className="aspect-[16/9] transition-transform duration-700 group-hover:scale-105" style={{ backgroundImage: `url(${images[i % images.length]})`, backgroundSize: "cover", backgroundPosition: "center" }} />
+              </div>
             </div>
 
             {/* Story text */}
@@ -113,10 +116,16 @@ export default function WeddingStories() {
 
             {/* Image grid */}
             <div className="grid grid-cols-3 gap-3">
-              <div className="col-span-2 aspect-[16/9]" style={{ backgroundImage: `url(${images[(i + 1) % images.length]})`, backgroundSize: "cover", backgroundPosition: "center" }} />
-              <div className="space-y-3">
-                <div className="aspect-square" style={{ backgroundImage: `url(${images[(i + 2) % images.length]})`, backgroundSize: "cover", backgroundPosition: "center" }} />
-                <div className="aspect-square" style={{ backgroundImage: `url(${images[i % images.length]})`, backgroundSize: "cover", backgroundPosition: "center" }} />
+              <div className="col-span-2 overflow-hidden group">
+                <div className="w-full h-full aspect-[16/9] transition-transform duration-700 group-hover:scale-105" style={{ backgroundImage: `url(${images[(i + 1) % images.length]})`, backgroundSize: "cover", backgroundPosition: "center" }} />
+              </div>
+              <div className="space-y-3 flex flex-col">
+                <div className="overflow-hidden group flex-1">
+                  <div className="w-full h-full min-h-[150px] transition-transform duration-700 group-hover:scale-105" style={{ backgroundImage: `url(${images[(i + 2) % images.length]})`, backgroundSize: "cover", backgroundPosition: "center" }} />
+                </div>
+                <div className="overflow-hidden group flex-1">
+                  <div className="w-full h-full min-h-[150px] transition-transform duration-700 group-hover:scale-105" style={{ backgroundImage: `url(${images[i % images.length]})`, backgroundSize: "cover", backgroundPosition: "center" }} />
+                </div>
               </div>
             </div>
           </article>
@@ -124,11 +133,11 @@ export default function WeddingStories() {
 
         {/* CTA */}
         <section className="py-24 text-center">
-          <p className="section-label mb-4">Your Story Awaits</p>
-          <h2 className="font-serif text-4xl lg:text-5xl mb-6">Ready to write your chapter?</h2>
+          <p className="section-label mb-4 text-gold">Your Story Awaits</p>
+          <h2 className="font-serif text-4xl lg:text-5xl mb-6 text-white">Ready to write your chapter?</h2>
           <Link href="/contact">
             <motion.button
-              className="px-10 py-4 bg-primary text-primary-foreground section-label"
+              className="px-10 py-4 bg-gold text-background section-label hover:bg-gold/90 hover:gold-glow transition-all"
               whileHover={{ scale: 1.03 }}
               data-testid="btn-stories-contact"
             >

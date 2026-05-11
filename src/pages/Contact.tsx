@@ -27,11 +27,12 @@ type FormValues = z.infer<typeof formSchema>;
 
 const inputStyle = {
   borderRadius: "0",
-  border: "1px solid hsl(45 30% 72%)",
-  background: "hsl(43 25% 97%)",
-  fontFamily: "'DM Sans', sans-serif",
+  border: "1px solid rgba(212, 175, 55, 0.3)",
+  background: "rgba(255, 255, 255, 0.03)",
+  fontFamily: "'Inter', sans-serif",
   fontWeight: 300,
   fontSize: "0.875rem",
+  color: "white",
 };
 
 export default function Contact() {
@@ -57,12 +58,13 @@ export default function Contact() {
       />
       {/* Hero */}
       <section className="relative h-[55vh] flex items-end pb-20 overflow-hidden">
-        <div className="absolute inset-0" style={{ background: "linear-gradient(135deg, hsl(43 25% 88%) 0%, hsl(10 30% 84%) 60%, hsl(350 25% 82%) 100%)" }} />
-        <div className="absolute inset-0" style={{ background: "linear-gradient(to top, hsl(var(--background)) 0%, transparent 60%)" }} />
-        <div className="relative max-w-screen-xl mx-auto px-6 lg:px-12">
-          <motion.p className="section-label mb-4" initial={{ opacity: 0 }} animate={{ opacity: 1 }}>Get in Touch</motion.p>
-          <motion.h1 className="font-serif text-5xl lg:text-8xl leading-[0.9]" initial={{ opacity: 0, y: 40 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.2, duration: 1 }}>
-            Begin Your Story
+        <div className="absolute inset-0 bg-black/40 z-10" />
+        <div className="absolute inset-0 z-0" style={{ backgroundImage: `url(/images/floral_stage.webp)`, backgroundSize: "cover", backgroundPosition: "center" }} />
+        <div className="absolute inset-0 z-10" style={{ background: "radial-gradient(circle at 50% 100%, rgba(212, 175, 55, 0.3) 0%, transparent 60%), linear-gradient(to top, rgba(5,5,5,1) 0%, rgba(5,5,5,0.2) 50%, rgba(5,5,5,0.6) 100%)" }} />
+        <div className="relative max-w-screen-xl mx-auto px-6 lg:px-12 z-20">
+          <motion.p className="section-label mb-4 text-gold" initial={{ opacity: 0 }} animate={{ opacity: 1 }}>Get in Touch</motion.p>
+          <motion.h1 className="font-serif text-5xl lg:text-8xl leading-[0.9] text-white" initial={{ opacity: 0, y: 40 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.2, duration: 1 }}>
+            Begin Your <em className="not-italic text-gold-gradient">Story</em>
           </motion.h1>
           <motion.p className="font-sans font-light text-muted-foreground mt-4 text-sm" initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.5 }}>
             Every great celebration begins with a single conversation.
@@ -78,22 +80,21 @@ export default function Contact() {
               {submitted ? (
                 <motion.div
                   key="success"
-                  className="p-12 border border-gold/50 text-center"
-                  style={{ background: "hsl(43 25% 95%)" }}
+                  className="p-12 glass-card text-center"
                   initial={{ opacity: 0, y: 20 }}
                   animate={{ opacity: 1, y: 0 }}
                   exit={{ opacity: 0 }}
                   data-testid="success-message"
                 >
-                  <div className="font-serif text-5xl mb-4" style={{ color: "hsl(45 30% 65%)" }}>&hearts;</div>
-                  <h3 className="font-serif text-3xl mb-4">Thank You</h3>
+                  <div className="font-serif text-5xl mb-4 text-gold">✦</div>
+                  <h3 className="font-serif text-3xl mb-4 text-white">Thank You</h3>
                   <p className="font-sans font-light text-muted-foreground text-sm leading-relaxed max-w-md mx-auto">
                     Your inquiry has been received. Our team will be in touch within 24 hours to begin crafting your celebration.
                   </p>
                 </motion.div>
               ) : (
                 <motion.div key="form" initial={{ opacity: 1 }} exit={{ opacity: 0 }}>
-                  <p className="section-label mb-8">Inquiry Form</p>
+                  <p className="section-label mb-8 text-gold">Inquiry Form</p>
                   <Form {...form}>
                     <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-6" data-testid="contact-form">
                       <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
@@ -208,7 +209,7 @@ export default function Contact() {
 
                       <FormField control={form.control} name="message" render={({ field }) => (
                         <FormItem>
-                          <FormLabel className="section-label">Special Message</FormLabel>
+                          <FormLabel className="section-label text-gold">Special Message</FormLabel>
                           <FormControl>
                             <Textarea
                               {...field}
@@ -225,7 +226,7 @@ export default function Contact() {
 
                       <motion.button
                         type="submit"
-                        className="w-full py-4 bg-primary text-primary-foreground section-label"
+                        className="w-full py-4 bg-gold text-background section-label hover:bg-gold/90 hover:gold-glow transition-all"
                         whileHover={{ scale: 1.01 }}
                         whileTap={{ scale: 0.99 }}
                         data-testid="btn-submit-inquiry"
@@ -241,30 +242,30 @@ export default function Contact() {
 
           {/* Sidebar */}
           <div>
-            <p className="section-label mb-8">Contact Information</p>
+            <p className="section-label mb-8 text-gold">Contact Information</p>
             <div className="space-y-6">
               <div>
-                <p className="section-label mb-1">Email</p>
+                <p className="section-label mb-1 text-gold/80">Email</p>
                 <p className="font-sans text-sm font-light text-foreground">chaitanya@alankaran.com</p>
                 <p className="font-sans text-sm font-light text-foreground">chandrika@alankaran.com</p>
-                <div className="h-px mt-4" style={{ background: "hsl(45 30% 80%)" }} />
+                <div className="h-px mt-4 bg-gold/20" />
               </div>
               <div>
-                <p className="section-label mb-1">Phone</p>
+                <p className="section-label mb-1 text-gold/80">Phone</p>
                 <p className="font-sans text-sm font-light text-foreground">+91 89776 11886</p>
                 <p className="font-sans text-sm font-light text-foreground">+91 91772 10150</p>
                 <p className="font-sans text-sm font-light text-foreground">+91 88854 41188</p>
-                <div className="h-px mt-4" style={{ background: "hsl(45 30% 80%)" }} />
+                <div className="h-px mt-4 bg-gold/20" />
               </div>
               <div>
-                <p className="section-label mb-1">Address</p>
+                <p className="section-label mb-1 text-gold/80">Address</p>
                 <p className="font-sans text-sm font-light text-foreground">Plot no: 78, TNGO's Colony Phase 2, Financial District, Gachibowli, Hyderabad, Telangana 500046</p>
-                <div className="h-px mt-4" style={{ background: "hsl(45 30% 80%)" }} />
+                <div className="h-px mt-4 bg-gold/20" />
               </div>
               <div>
-                <p className="section-label mb-1">Working Hours</p>
+                <p className="section-label mb-1 text-gold/80">Working Hours</p>
                 <p className="font-sans text-sm font-light text-foreground">Monday–Saturday, 10:00 AM – 7:00 PM IST</p>
-                <div className="h-px mt-4" style={{ background: "hsl(45 30% 80%)" }} />
+                <div className="h-px mt-4 bg-gold/20" />
               </div>
 
               {/* WhatsApp CTA */}
@@ -272,8 +273,7 @@ export default function Contact() {
                 href="https://api.whatsapp.com/send/?phone=918977611886&text=Hi%21+Can+you+provide+me+with+more+information+on+your+event+planning+services%3F&type=phone_number&app_absent=0"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center justify-center gap-2 w-full font-sans text-xs section-label px-4 py-3"
-                style={{ background: "hsl(142 50% 30%)", color: "hsl(43 25% 95%)" }}
+                className="inline-flex items-center justify-center gap-2 w-full font-sans text-xs section-label px-4 py-3 bg-green-900/40 text-green-100 hover:bg-green-800/60 transition-colors"
                 data-testid="link-whatsapp-contact"
               >
                 💬 Chat on WhatsApp
@@ -281,8 +281,8 @@ export default function Contact() {
 
               {/* Social links */}
               <div className="flex gap-4 pt-2">
-                <a href="https://www.instagram.com/alankaranevents" target="_blank" rel="noopener noreferrer" className="section-label text-xs hover:underline" style={{ color: "hsl(350 25% 45%)" }}>Instagram</a>
-                <a href="https://www.facebook.com/alankaranevents" target="_blank" rel="noopener noreferrer" className="section-label text-xs hover:underline" style={{ color: "hsl(350 25% 45%)" }}>Facebook</a>
+                <a href="https://www.instagram.com/alankaranevents" target="_blank" rel="noopener noreferrer" className="section-label text-xs hover:text-gold transition-colors text-muted-foreground">Instagram</a>
+                <a href="https://www.facebook.com/alankaranevents" target="_blank" rel="noopener noreferrer" className="section-label text-xs hover:text-gold transition-colors text-muted-foreground">Facebook</a>
               </div>
 
               <div className="pt-2">
@@ -298,12 +298,12 @@ export default function Contact() {
 
       {/* Google Maps */}
       <div className="max-w-screen-xl mx-auto px-6 lg:px-12 pb-20">
-        <div className="h-px mb-12" style={{ background: "hsl(45 30% 80%)" }} />
-        <p className="section-label mb-4">Find Us</p>
-        <h3 className="font-serif text-2xl lg:text-3xl mb-6">Our Hyderabad Headquarters</h3>
+        <div className="h-px mb-12 bg-gold/20" />
+        <p className="section-label mb-4 text-gold">Find Us</p>
+        <h3 className="font-serif text-2xl lg:text-3xl mb-6 text-white">Our Hyderabad Headquarters</h3>
         <div
-          className="w-full overflow-hidden border"
-          style={{ height: "440px", borderColor: "hsl(45 30% 75%)" }}
+          className="w-full overflow-hidden border border-gold/30"
+          style={{ height: "440px" }}
           data-testid="map-embed"
         >
           <iframe

@@ -76,43 +76,47 @@ export default function Services() {
       />
       {/* Hero */}
       <section className="relative h-[65vh] flex items-end pb-20 overflow-hidden">
-        <div className="absolute inset-0" style={{ background: "linear-gradient(135deg, hsl(43 25% 90%) 0%, hsl(10 30% 82%) 100%)" }} />
-        <div className="absolute inset-0" style={{ background: "linear-gradient(to top, hsl(var(--background)) 0%, transparent 60%)" }} />
-        <div className="relative max-w-screen-xl mx-auto px-6 lg:px-12">
-          <motion.p className="section-label mb-4" initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 0.8 }}>
+        <div className="absolute inset-0 bg-black/40 z-10" />
+        <div className="absolute inset-0 z-0" style={{ backgroundImage: `url(${images[0]})`, backgroundSize: "cover", backgroundPosition: "center" }} />
+        <div className="absolute inset-0 z-10" style={{ background: "radial-gradient(circle at 50% 100%, rgba(212, 175, 55, 0.3) 0%, transparent 60%), linear-gradient(to top, rgba(5,5,5,1) 0%, rgba(5,5,5,0.2) 50%, rgba(5,5,5,0.6) 100%)" }} />
+        <div className="relative max-w-screen-xl mx-auto px-6 lg:px-12 z-20">
+          <motion.p className="section-label mb-4 text-gold" initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 0.8 }}>
             What We Offer
           </motion.p>
-          <motion.h1 className="font-serif text-5xl lg:text-8xl leading-[0.9]" initial={{ opacity: 0, y: 40 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 1, delay: 0.2 }}>
-            Signature Services
+          <motion.h1 className="font-serif text-5xl lg:text-8xl leading-[0.9] text-white" initial={{ opacity: 0, y: 40 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 1, delay: 0.2 }}>
+            Signature <em className="not-italic text-gold-gradient">Services</em>
           </motion.h1>
         </div>
       </section>
 
       <div className="max-w-screen-xl mx-auto px-6 lg:px-12">
         {/* Intro */}
-        <section className="py-16 border-b border-border/40">
-          <p className="font-serif text-xl lg:text-2xl italic text-muted-foreground max-w-3xl leading-relaxed">
+        <section className="py-24 border-b border-gold/10 text-center relative overflow-hidden">
+          <div className="absolute inset-0 bg-[radial-gradient(circle_at_50%_50%,rgba(212,175,55,0.05),transparent_70%)]" />
+          <p className="font-serif text-2xl lg:text-3xl italic text-gold/80 max-w-4xl mx-auto leading-relaxed relative z-10">
             &ldquo;From the first conversation to the final flourish — every service is delivered with the same unwavering standard of excellence.&rdquo;
           </p>
         </section>
 
         {/* Services Grid */}
-        <section className="py-16 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <section className="py-24 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
           {services.map((s, i) => (
             <motion.div
               key={s.name}
-              className="border border-gold/40 overflow-hidden"
+              className="glass-card overflow-hidden group"
               initial={{ opacity: 0, y: 40 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ delay: (i % 3) * 0.1, duration: 0.7 }}
-              whileHover={{ y: -6, boxShadow: "0 16px 48px hsl(350 25% 30% / 0.12)" }}
+              whileHover={{ y: -6 }}
               data-testid={`service-card-${i}`}
             >
-              <div className="aspect-[16/9]" style={{ backgroundImage: `url(${images[i % images.length]})`, backgroundSize: "cover", backgroundPosition: "center" }} />
-              <div className="p-6">
-                <p className="section-label mb-2">{s.tag}</p>
-                <h3 className="font-serif text-xl mb-3">{s.name}</h3>
+              <div className="overflow-hidden aspect-[16/9]">
+                <div className="w-full h-full transition-transform duration-700 group-hover:scale-110" style={{ backgroundImage: `url(${images[i % images.length]})`, backgroundSize: "cover", backgroundPosition: "center" }} />
+              </div>
+              <div className="p-8">
+                <p className="section-label mb-3 text-gold/80 tracking-widest">{s.tag}</p>
+                <h3 className="font-serif text-2xl mb-4 text-white">{s.name}</h3>
                 <p className="font-sans text-sm font-light text-muted-foreground leading-relaxed">{s.desc}</p>
               </div>
             </motion.div>
@@ -120,15 +124,15 @@ export default function Services() {
         </section>
 
         {/* CTA */}
-        <section className="py-24 text-center border-t border-border/40">
-          <p className="section-label mb-4">Begin Your Celebration</p>
-          <h2 className="font-serif text-4xl lg:text-6xl mb-6">Ready to start planning?</h2>
+        <section className="py-24 text-center border-t border-gold/10 bg-black">
+          <p className="section-label mb-4 text-gold">Begin Your Celebration</p>
+          <h2 className="font-serif text-4xl lg:text-6xl mb-6 text-white">Ready to start planning?</h2>
           <p className="font-sans font-light text-muted-foreground text-sm mb-10 max-w-md mx-auto">
             Every great celebration begins with a single conversation. Tell us your vision and we&rsquo;ll tell you what&rsquo;s possible.
           </p>
           <Link href="/contact">
             <motion.button
-              className="px-10 py-4 bg-primary text-primary-foreground section-label"
+              className="px-10 py-4 bg-gold text-background section-label hover:bg-gold/90 hover:gold-glow transition-all"
               whileHover={{ scale: 1.03 }}
               data-testid="btn-services-inquire"
             >

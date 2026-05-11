@@ -40,10 +40,10 @@ export default function Navbar() {
         className="fixed top-0 left-0 right-0 z-50 transition-all duration-500"
         style={{
           background: scrolled
-            ? "hsla(43, 25%, 96%, 0.88)"
+            ? "rgba(8, 8, 8, 0.85)"
             : "transparent",
           backdropFilter: scrolled ? "blur(16px)" : "none",
-          borderBottom: scrolled ? "1px solid hsl(45 30% 75% / 0.5)" : "1px solid transparent",
+          borderBottom: scrolled ? "1px solid hsl(46 65% 52% / 0.3)" : "1px solid transparent",
         }}
         initial={{ y: -20, opacity: 0 }}
         animate={{ y: 0, opacity: 1 }}
@@ -52,29 +52,32 @@ export default function Navbar() {
         <div className="max-w-screen-xl mx-auto px-6 lg:px-12 h-16 flex items-center justify-between">
           {/* Logo */}
           <Link href="/">
-            <motion.span
-              className="font-serif text-xl tracking-[0.15em] text-foreground cursor-pointer"
-              whileHover={{ opacity: 0.75 }}
+            <motion.div
+              className="flex flex-col items-center lg:items-start cursor-pointer group"
+              whileHover={{ opacity: 0.8 }}
               data-testid="logo"
             >
-              ALANKARAN
-            </motion.span>
+              <span className="font-serif text-2xl tracking-[0.15em] text-white leading-none">ALANKARAN</span>
+              <span className="font-sans text-[8px] tracking-[0.3em] text-gold/80 mt-1 uppercase font-light">Weddings & Events</span>
+            </motion.div>
           </Link>
 
-          {/* Desktop Nav */}
-          <div className="hidden lg:flex items-center gap-8">
-            {navLinks.slice(0, 7).map((link) => (
+          {/* Desktop Nav - Centered */}
+          <div className="hidden lg:flex absolute left-1/2 -translate-x-1/2 items-center gap-10">
+            {navLinks.slice(0, 8).map((link) => (
               <Link key={link.href} href={link.href}>
                 <motion.span
-                  className={`section-label cursor-pointer transition-colors duration-200 ${
+                  className={`group section-label relative cursor-pointer transition-colors duration-300 pb-1 text-[10px] ${
                     location === link.href
                       ? "text-gold"
-                      : "text-muted-foreground hover:text-foreground"
+                      : "text-white/60 hover:text-white"
                   }`}
                   whileHover={{ y: -1 }}
                   data-testid={`nav-link-${link.label.toLowerCase().replace(/\s+/g, "-")}`}
                 >
                   {link.label}
+                  {/* Hover underline */}
+                  <span className={`absolute bottom-0 left-0 w-full h-[1px] bg-gold origin-left transition-transform duration-300 ${location === link.href ? "scale-x-100" : "scale-x-0 group-hover:scale-x-100"}`} />
                 </motion.span>
               </Link>
             ))}
@@ -84,12 +87,12 @@ export default function Navbar() {
           <div className="flex items-center gap-4">
             <Link href="/contact">
               <motion.button
-                className="hidden lg:block px-6 py-2.5 bg-primary text-primary-foreground section-label hover:opacity-90 transition-opacity"
+                className="hidden lg:block px-6 py-2 border border-gold/40 text-gold section-label hover:bg-gold/10 transition-all text-[10px]"
                 whileHover={{ scale: 1.02 }}
                 whileTap={{ scale: 0.98 }}
                 data-testid="btn-book-consultation"
               >
-                Book Consultation
+                CONSULTATION
               </motion.button>
             </Link>
 
@@ -114,7 +117,7 @@ export default function Navbar() {
           <motion.div
             id="mobile-menu"
             className="fixed inset-0 z-40 flex flex-col justify-center items-center"
-            style={{ background: "hsl(150 15% 10%)" }}
+            style={{ background: "rgba(5, 5, 5, 0.98)" }}
             initial={{ opacity: 0, clipPath: "circle(0% at top right)" }}
             animate={{ opacity: 1, clipPath: "circle(150% at top right)" }}
             exit={{ opacity: 0, clipPath: "circle(0% at top right)" }}
