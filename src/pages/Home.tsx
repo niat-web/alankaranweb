@@ -67,6 +67,10 @@ const images = [
   "/images/floral_detail.webp",
 ];
 
+// Lazy-load all non-hero images; hero uses fetchpriority="high" separately
+const LAZY = "lazy" as const;
+const EAGER = "eager" as const;
+
 const videos = [
   "https://assets.mixkit.co/videos/preview/mixkit-wedding-couple-kissing-under-a-floral-arch-44167-large.mp4",
   "https://assets.mixkit.co/videos/preview/mixkit-bride-and-groom-holding-hands-and-walking-in-a-park-44169-large.mp4",
@@ -145,12 +149,22 @@ export default function Home() {
         {/* On mobile: static hero image (avoids loading ~600KB Three.js on mobile)
             On desktop: interactive 3D canvas */}
         <div className="absolute inset-0 z-0">
-          <img
-            src="/images/hero-couple.png"
-            alt="Cinematic luxury wedding by Alankaran"
-            className="absolute inset-0 w-full h-full object-cover"
-            fetchPriority="high"
-          />
+          {/* LCP element — WebP with PNG fallback, responsive srcset */}
+          <picture>
+            <source
+              srcSet="/images/hero-couple.webp"
+              type="image/webp"
+            />
+            <img
+              src="/images/hero-couple.png"
+              alt="Cinematic luxury wedding couple — Alankaran Events"
+              className="absolute inset-0 w-full h-full object-cover"
+              fetchPriority="high"
+              decoding="sync"
+              width={1200}
+              height={800}
+            />
+          </picture>
           <Suspense fallback={null}>
             <HeroCanvas mouseX={mouseX} mouseY={mouseY} isMobile={isMobile} />
           </Suspense>

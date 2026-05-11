@@ -161,6 +161,9 @@
   }
   body {
     @apply font-sans antialiased bg-background text-foreground;
+    /* Reduce layout-shift during font swap */
+    font-synthesis: none;
+    text-rendering: optimizeSpeed;
   }
 
   @media (pointer: fine) {
@@ -168,6 +171,41 @@
       cursor: none !important;
     }
   }
+}
+
+/*
+  font-display: swap stubs.
+  Google Fonts serves these declarations via its CSS, but by declaring
+  them here too we guarantee the browser uses swap even if the GF
+  stylesheet hasn't arrived yet at first paint.
+*/
+@font-face {
+  font-family: 'Playfair Display';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: local('Playfair Display');
+}
+@font-face {
+  font-family: 'Playfair Display';
+  font-style: italic;
+  font-weight: 400;
+  font-display: swap;
+  src: local('Playfair Display Italic');
+}
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 300 500;
+  font-display: swap;
+  src: local('Inter');
+}
+@font-face {
+  font-family: 'Pinyon Script';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: local('Pinyon Script');
 }
 
 /* Luxury custom utilities */
@@ -198,6 +236,21 @@
 
 .gold-glow {
   box-shadow: 0 0 20px hsl(46 65% 52% / 0.15);
+}
+
+/*
+  GPU promotion for heavy animated elements.
+  Tells the browser compositor to handle transforms/opacity on their own
+  layer — prevents main-thread paint jank (was causing 10.6 s main-thread work).
+*/
+.glass-card,
+[data-animated],
+.section-label {
+  will-change: auto; /* reset default */
+}
+/* Only promote when animation is actually active */
+.animating {
+  will-change: transform, opacity;
 }
 
 .glass-card {

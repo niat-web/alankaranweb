@@ -75,12 +75,20 @@ export default function DecorCanvas({
   isMobile = false,
 }: DecorCanvasProps) {
   const [webglOk, setWebglOk] = useState<boolean | null>(null);
+  const [canMount, setCanMount] = useState(false);
 
   useEffect(() => {
     setWebglOk(isWebGLAvailable());
   }, []);
 
-  if (webglOk === null || !webglOk) return null;
+  useEffect(() => {
+    // Decor section is below-fold — delay even longer than hero so it never
+    // competes with LCP or first interaction for main-thread time
+    const id = setTimeout(() => setCanMount(true), 800);
+    return () => clearTimeout(id);
+  }, []);
+
+  if (webglOk === null || !webglOk || !canMount) return null;
 
   return (
     <Suspense fallback={null}>

@@ -40,28 +40,50 @@ export default defineConfig({
   build: {
     outDir: path.resolve(import.meta.dirname, "dist/public"),
     emptyOutDir: true,
-    // Raise the chunk size warning threshold (we're aware of three.js size)
-    chunkSizeWarningLimit: 1000,
+    // ── Target modern browsers → smaller output, no legacy polyfills ──
+    target: ["es2020", "chrome87", "firefox78", "safari14"],
+    chunkSizeWarningLimit: 800,
     rollupOptions: {
       output: {
+        // ── Fine-grained code splitting: each lazy chunk is only
+        //    downloaded when that feature is actually needed ──
         manualChunks(id) {
-          // Three.js and R3F are only loaded on desktop (mobile uses static image)
-          // Separating them ensures mobile users never download this 600KB chunk
-          if (id.includes('node_modules/three') || id.includes('node_modules/@react-three')) {
-            return 'three-vendor';
+          // Three.js + R3F: ~600KB — only loads when HeroCanvas/DecorCanvas mount
+          if (id.includes("node_modules/three") || id.includes("node_modules/@react-three")) {
+            return "three-vendor";
           }
-          if (id.includes('node_modules/gsap')) {
-            return 'gsap-vendor';
+          // GSAP + ScrollTrigger: only loads on scroll events
+          if (id.includes("node_modules/gsap")) {
+            return "gsap-vendor";
           }
-          if (id.includes('node_modules/framer-motion')) {
-            return 'framer-motion-vendor';
+          // Framer Motion: loads with first animated component
+          if (id.includes("node_modules/framer-motion")) {
+            return "framer-motion-vendor";
           }
-          if (id.includes('node_modules/lenis')) {
-            return 'lenis-vendor';
+          // Lenis smooth scroll: loads after hydration
+          if (id.includes("node_modules/lenis")) {
+            return "lenis-vendor";
           }
-        }
-      }
-    }
+          // Wouter router: tiny but keeps it isolated
+          if (id.includes("node_modules/wouter")) {
+            return "router-vendor";
+          }
+          // All other node_modules → shared vendor chunk
+          if (id.includes("node_modules")) {
+            return "vendor";
+          }
+        },
+        // Content-hash filenames → immutable CDN/browser caching
+        entryFileNames: "assets/[name]-[hash].js",
+        chunkFileNames: "assets/[name]-[hash].js",
+        assetFileNames: "assets/[name]-[hash].[ext]",
+      },
+      // ── Tree-shake: these pure side-effect-free packages are safe ──
+      treeshake: {
+        moduleSideEffects: false,
+        propertyReadSideEffects: false,
+      },
+    },
   },
   server: {
     port,

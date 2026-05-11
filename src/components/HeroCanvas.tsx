@@ -75,7 +75,9 @@ function LightOrb({
 }
 
 function GoldDust({ isMobile }: { isMobile: boolean }) {
-  const count = isMobile ? 400 : 1200;
+  // Mobile: 200 particles — enough for the gold-dust effect without GPU overload
+  // Desktop: 800 particles — cinematic density
+  const count = isMobile ? 200 : 800;
   const positions = useMemo(() => {
     const arr = new Float32Array(count * 3);
     for (let i = 0; i < count; i++) {
@@ -165,12 +167,28 @@ interface HeroCanvasProps {
 
 export default function HeroCanvas({ mouseX, mouseY, isMobile = false }: HeroCanvasProps) {
   const [webglOk, setWebglOk] = useState<boolean | null>(null);
+  // Defer 3D init until browser is idle → reduces TBT dramatically
+  const [canMount, setCanMount] = useState(false);
 
   useEffect(() => {
     setWebglOk(isWebGLAvailable());
   }, []);
 
-  if (webglOk === null || !webglOk) return null;
+  useEffect(() => {
+    // requestIdleCallback fires when the main thread has finished its urgent work
+    // (React hydration, LCP image decode, first paint). Falls back to 200ms timeout.
+    const schedule =
+      typeof requestIdleCallback !== "undefined"
+        ? (cb: () => void) => requestIdleCallback(cb, { timeout: 1500 })
+        : (cb: () => void) => setTimeout(cb, 200);
+    const id = schedule(() => setCanMount(true));
+    return () => {
+      if (typeof requestIdleCallback !== "undefined") cancelIdleCallback(id as number);
+      else clearTimeout(id as number);
+    };
+  }, []);
+
+  if (webglOk === null || !webglOk || !canMount) return null;
 
   return (
     <Suspense fallback={null}>
