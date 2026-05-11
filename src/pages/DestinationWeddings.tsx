@@ -20,14 +20,14 @@ const timeline = [
 ];
 
 const images = [
-  "/images/royal_mandap.png",
-  "/images/coastal_wedding.png",
-  "/images/mughal_garden.png",
-  "/images/floral_stage.png",
-  "/images/bridal_entry.png",
-  "/images/engagement_decor.png",
-  "/images/grand_reception.png",
-  "/images/floral_detail.png",
+  "/images/royal_mandap.webp",
+  "/images/coastal_wedding.webp",
+  "/images/mughal_garden.webp",
+  "/images/floral_stage.webp",
+  "/images/bridal_entry.webp",
+  "/images/engagement_decor.webp",
+  "/images/grand_reception.webp",
+  "/images/floral_detail.webp",
 ];
 
 export default function DestinationWeddings() {

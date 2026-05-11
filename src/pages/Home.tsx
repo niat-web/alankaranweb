@@ -57,14 +57,14 @@ function WeddingImage({ image, aspectClass = "aspect-[4/5]", label = "" }: { ima
 }
 
 const images = [
-  "/images/royal_mandap.png",
-  "/images/coastal_wedding.png",
-  "/images/mughal_garden.png",
-  "/images/floral_stage.png",
-  "/images/bridal_entry.png",
-  "/images/engagement_decor.png",
-  "/images/grand_reception.png",
-  "/images/floral_detail.png",
+  "/images/royal_mandap.webp",
+  "/images/coastal_wedding.webp",
+  "/images/mughal_garden.webp",
+  "/images/floral_stage.webp",
+  "/images/bridal_entry.webp",
+  "/images/engagement_decor.webp",
+  "/images/grand_reception.webp",
+  "/images/floral_detail.webp",
 ];
 
 const videos = [
@@ -142,11 +142,25 @@ export default function Home() {
       />
       {/* ─── HERO ─── */}
       <section className="relative h-screen flex items-center justify-center overflow-hidden">
-        {/* Canvas */}
+        {/* On mobile: static hero image (avoids loading ~600KB Three.js on mobile)
+            On desktop: interactive 3D canvas */}
         <div className="absolute inset-0 z-0">
-          <Suspense fallback={null}>
-            <HeroCanvas mouseX={mouseX} mouseY={mouseY} isMobile={isMobile} />
-          </Suspense>
+          {isMobile ? (
+            <img
+              src="/images/hero-mandap.webp"
+              alt="Luxury wedding mandap by Alankaran"
+              className="absolute inset-0 w-full h-full object-cover"
+              // fetchpriority hints to browser this is the LCP element
+              fetchPriority="high"
+              decoding="async"
+              width={800}
+              height={1067}
+            />
+          ) : (
+            <Suspense fallback={null}>
+              <HeroCanvas mouseX={mouseX} mouseY={mouseY} isMobile={isMobile} />
+            </Suspense>
+          )}
         </div>
 
         {/* Gradient overlay */}
@@ -444,7 +458,7 @@ export default function Home() {
             </div>
             {/* Row 2: new detail image + wide */}
             <div className="col-span-1 relative overflow-hidden" style={{ aspectRatio: "3/4" }}>
-              <img src="/images/mandap_floral_detail.png" alt="Mandap floral detail" className="absolute inset-0 w-full h-full object-cover" loading="lazy" />
+              <img src="/images/mandap_floral_detail.webp" alt="Mandap floral detail" className="absolute inset-0 w-full h-full object-cover" loading="lazy" />
             </div>
             <div className="col-span-2 relative overflow-hidden" style={{ aspectRatio: "16/10" }}>
               <img src={images[0]} alt="Royal mandap" className="absolute inset-0 w-full h-full object-cover" loading="lazy" />
@@ -503,9 +517,9 @@ export default function Home() {
           </div>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
             {[
-              "/images/cinematic_floral_wedding.png",
-              "/images/coastal_sunset_wedding.png",
-              "/images/royal_palace_reception.png",
+              "/images/cinematic_floral_wedding.webp",
+              "/images/coastal_sunset_wedding.webp",
+              "/images/royal_palace_reception.webp",
             ].map((src, i) => (
               <motion.div
                 key={i}

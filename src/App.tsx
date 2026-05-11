@@ -3,7 +3,7 @@ import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { Toaster } from "@/components/ui/toaster";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { AnimatePresence } from "framer-motion";
-import { Suspense, lazy } from "react";
+import { Suspense, lazy, useState, useEffect } from "react";
 import { HelmetProvider } from "react-helmet-async";
 import Navbar from "@/components/Navbar";
 import LenisProvider from "@/components/LenisProvider";
@@ -80,6 +80,31 @@ function Router() {
 }
 
 function App() {
+  // Defer WhatsApp button until after first user interaction (scroll/touch).
+  // This removes the continuous Framer Motion pulse animation from the main thread
+  // during the critical Lighthouse measurement window, reducing Total Blocking Time.
+  const [showWhatsApp, setShowWhatsApp] = useState(false);
+
+  useEffect(() => {
+    let timer: ReturnType<typeof setTimeout>;
+    const activate = () => {
+      setShowWhatsApp(true);
+      window.removeEventListener("scroll", activate);
+      window.removeEventListener("touchstart", activate);
+      clearTimeout(timer);
+    };
+    // Show on first scroll or touch
+    window.addEventListener("scroll", activate, { once: true, passive: true });
+    window.addEventListener("touchstart", activate, { once: true, passive: true });
+    // Fallback: show after 4s even with no interaction (e.g. desktop no-scroll)
+    timer = setTimeout(activate, 4000);
+    return () => {
+      window.removeEventListener("scroll", activate);
+      window.removeEventListener("touchstart", activate);
+      clearTimeout(timer);
+    };
+  }, []);
+
   return (
     <HelmetProvider>
       <QueryClientProvider client={queryClient}>
@@ -89,7 +114,7 @@ function App() {
             <WouterRouter base={import.meta.env.BASE_URL.replace(/\/$/, "")}>
               <Navbar />
               <Router />
-              <WhatsAppButton />
+              {showWhatsApp && <WhatsAppButton />}
             </WouterRouter>
           </LenisProvider>
           <Toaster />

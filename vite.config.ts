@@ -40,9 +40,13 @@ export default defineConfig({
   build: {
     outDir: path.resolve(import.meta.dirname, "dist/public"),
     emptyOutDir: true,
+    // Raise the chunk size warning threshold (we're aware of three.js size)
+    chunkSizeWarningLimit: 1000,
     rollupOptions: {
       output: {
         manualChunks(id) {
+          // Three.js and R3F are only loaded on desktop (mobile uses static image)
+          // Separating them ensures mobile users never download this 600KB chunk
           if (id.includes('node_modules/three') || id.includes('node_modules/@react-three')) {
             return 'three-vendor';
           }
@@ -50,7 +54,10 @@ export default defineConfig({
             return 'gsap-vendor';
           }
           if (id.includes('node_modules/framer-motion')) {
-            return 'framer-motion';
+            return 'framer-motion-vendor';
+          }
+          if (id.includes('node_modules/lenis')) {
+            return 'lenis-vendor';
           }
         }
       }

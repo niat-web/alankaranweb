@@ -10,7 +10,14 @@ interface LenisProviderProps {
 }
 
 export default function LenisProvider({ children }: LenisProviderProps) {
+  // On mobile, skip Lenis entirely — native momentum scrolling is better UX
+  // and removing the GSAP ticker loop reduces Total Blocking Time significantly.
+  const isMobileDevice =
+    typeof window !== "undefined" && window.innerWidth < 768;
+
   useEffect(() => {
+    if (isMobileDevice) return; // Skip Lenis on mobile
+
     const lenis = new Lenis({
       duration: 1.4,
       easing: (t: number) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
@@ -32,7 +39,8 @@ export default function LenisProvider({ children }: LenisProviderProps) {
       lenis.destroy();
       gsap.ticker.remove(tickerFn);
     };
-  }, []);
+  }, [isMobileDevice]);
 
   return <>{children}</>;
 }
+

@@ -57,7 +57,7 @@ function FloatingSphere({
 }
 
 function Particles({ isMobile }: { isMobile: boolean }) {
-  const count = isMobile ? 30 : 100;
+  const count = 100;
   const positions = useMemo(() => {
     const arr = new Float32Array(count * 3);
     for (let i = 0; i < count; i++) {
@@ -133,9 +133,9 @@ export default function HeroCanvas({ mouseX, mouseY, isMobile = false }: HeroCan
     <Suspense fallback={null}>
       <Canvas
         camera={{ position: [0, 0, 8], fov: 50 }}
-        gl={{ antialias: !isMobile, alpha: true, powerPreference: "high-performance" }}
+        gl={{ antialias: true, alpha: true, powerPreference: "high-performance" }}
         style={{ background: "transparent" }}
-        dpr={isMobile ? [0.5, 1] : [1, 1.5]}
+        dpr={[1, 1.5]}
         performance={{ min: 0.5 }}
       >
         <Scene mouseX={mouseX} mouseY={mouseY} isMobile={isMobile} />

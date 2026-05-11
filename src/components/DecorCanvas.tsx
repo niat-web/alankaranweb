@@ -122,9 +122,9 @@ export default function DecorCanvas({
     <Suspense fallback={null}>
       <Canvas
         camera={{ position: [0, 0, 7], fov: 45 }}
-        gl={{ antialias: !isMobile, alpha: true, powerPreference: "high-performance" }}
+        gl={{ antialias: true, alpha: true, powerPreference: "high-performance" }}
         style={{ background: "transparent" }}
-        dpr={isMobile ? [0.5, 1] : [1, 1.5]}
+        dpr={[1, 1.5]}
         performance={{ min: 0.5 }}
       >
         <DecorScene mouseX={mouseX} mouseY={mouseY} />
