@@ -64,7 +64,7 @@ export default function WeddingStories() {
         <div className="absolute inset-0 z-10" style={{ background: "radial-gradient(circle at 50% 100%, rgba(212, 175, 55, 0.3) 0%, transparent 60%), linear-gradient(to top, rgba(5,5,5,1) 0%, rgba(5,5,5,0.2) 50%, rgba(5,5,5,0.6) 100%)" }} />
         <div className="relative max-w-screen-xl mx-auto px-6 lg:px-12 z-20">
           <motion.p className="section-label mb-4 text-gold" initial={{ opacity: 0 }} animate={{ opacity: 1 }}>Real Weddings</motion.p>
-          <motion.h1 className="font-serif text-5xl lg:text-8xl leading-[0.9] text-white" initial={{ opacity: 0, y: 40 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.2, duration: 1 }}>
+          <motion.h1 className="text-display text-5xl lg:text-8xl text-white" initial={{ opacity: 0, y: 40 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.2, duration: 1 }}>
             Celebrations<br />That Live <em className="not-italic text-gold-gradient">Forever</em>
           </motion.h1>
         </div>
@@ -78,7 +78,7 @@ export default function WeddingStories() {
             <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-start mb-12">
               <div>
                 <p className="section-label mb-4 text-gold">{s.date} — {s.location}</p>
-                <h2 className="font-serif text-4xl lg:text-6xl mb-4 text-white">
+                <h2 className="text-display text-4xl lg:text-6xl mb-4 text-white">
                   <motion.span
                     initial={{ opacity: 0, y: 30 }}
                     whileInView={{ opacity: 1, y: 0 }}
@@ -108,7 +108,7 @@ export default function WeddingStories() {
             {/* Story text */}
             <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 mb-12">
               {s.story.map((para, j) => (
-                <p key={j} className="font-sans text-sm font-light text-muted-foreground leading-relaxed" style={{ lineHeight: "2" }}>
+                <p key={j} className="text-body text-sm">
                   {para}
                 </p>
               ))}
@@ -133,8 +133,8 @@ export default function WeddingStories() {
 
         {/* CTA */}
         <section className="py-24 text-center">
-          <p className="section-label mb-4 text-gold">Your Story Awaits</p>
-          <h2 className="font-serif text-4xl lg:text-5xl mb-6 text-white">Ready to write your chapter?</h2>
+          <p className="section-label mb-4 text-gold justify-center">Your Story Awaits</p>
+          <h2 className="text-display text-4xl lg:text-5xl mb-6 text-white">Ready to write your chapter?</h2>
           <Link href="/contact">
             <motion.button
               className="px-10 py-4 bg-gold text-background section-label hover:bg-gold/90 hover:gold-glow transition-all"

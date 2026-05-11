@@ -263,11 +263,56 @@
 
 .section-label {
   font-family: var(--app-font-sans);
-  font-size: 0.65rem;
-  letter-spacing: 0.25em;
+  font-size: 0.7rem;
+  letter-spacing: 0.3em;
   text-transform: uppercase;
-  font-weight: 500;
+  font-weight: 600;
   color: hsl(45 68% 84%);
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.section-label::before {
+  content: "";
+  width: 20px;
+  height: 1px;
+  background: currentColor;
+  opacity: 0.5;
+}
+
+.text-display {
+  font-family: var(--app-font-serif);
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+}
+
+.text-body {
+  font-family: var(--app-font-sans);
+  line-height: 1.6;
+  letter-spacing: 0.01em;
+  color: var(--muted-foreground);
+}
+
+.text-quote {
+  font-family: var(--app-font-serif);
+  font-style: italic;
+  line-height: 1.4;
+}
+
+.heading-underline {
+  position: relative;
+  display: inline-block;
+}
+
+.heading-underline::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -4px;
+  width: 40px;
+  height: 2px;
+  background: hsl(46 65% 52%);
 }
 
 /* Lenis smooth scroll */

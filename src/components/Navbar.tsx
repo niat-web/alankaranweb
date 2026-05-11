@@ -57,8 +57,8 @@ export default function Navbar() {
               whileHover={{ opacity: 0.8 }}
               data-testid="logo"
             >
-              <span className="font-serif text-2xl tracking-[0.15em] text-white leading-none">ALANKARAN</span>
-              <span className="font-sans text-[8px] tracking-[0.3em] text-gold/80 mt-1 uppercase font-light">Weddings & Events</span>
+              <span className="font-serif text-2xl tracking-[0.25em] text-white leading-none">ALANKARAN</span>
+              <span className="font-sans text-[7px] tracking-[0.4em] text-gold/90 mt-1.5 uppercase font-medium">Weddings & Events</span>
             </motion.div>
           </Link>
 
@@ -67,10 +67,10 @@ export default function Navbar() {
             {navLinks.slice(0, 8).map((link) => (
               <Link key={link.href} href={link.href}>
                 <motion.span
-                  className={`group section-label relative cursor-pointer transition-colors duration-300 pb-1 text-[10px] ${
+                  className={`group section-label relative cursor-pointer transition-colors duration-300 pb-1 text-[9px] ${
                     location === link.href
                       ? "text-gold"
-                      : "text-white/60 hover:text-white"
+                      : "text-white/70 hover:text-white"
                   }`}
                   whileHover={{ y: -1 }}
                   data-testid={`nav-link-${link.label.toLowerCase().replace(/\s+/g, "-")}`}

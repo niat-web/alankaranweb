@@ -83,7 +83,7 @@ export default function Services() {
           <motion.p className="section-label mb-4 text-gold" initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 0.8 }}>
             What We Offer
           </motion.p>
-          <motion.h1 className="font-serif text-5xl lg:text-8xl leading-[0.9] text-white" initial={{ opacity: 0, y: 40 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 1, delay: 0.2 }}>
+          <motion.h1 className="text-display text-5xl lg:text-8xl text-white" initial={{ opacity: 0, y: 40 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 1, delay: 0.2 }}>
             Signature <em className="not-italic text-gold-gradient">Services</em>
           </motion.h1>
         </div>
@@ -93,7 +93,7 @@ export default function Services() {
         {/* Intro */}
         <section className="py-24 border-b border-gold/10 text-center relative overflow-hidden">
           <div className="absolute inset-0 bg-[radial-gradient(circle_at_50%_50%,rgba(212,175,55,0.05),transparent_70%)]" />
-          <p className="font-serif text-2xl lg:text-3xl italic text-gold/80 max-w-4xl mx-auto leading-relaxed relative z-10">
+          <p className="text-quote text-2xl lg:text-3xl text-gold/80 max-w-4xl mx-auto relative z-10">
             &ldquo;From the first conversation to the final flourish — every service is delivered with the same unwavering standard of excellence.&rdquo;
           </p>
         </section>
@@ -117,7 +117,7 @@ export default function Services() {
               <div className="p-8">
                 <p className="section-label mb-3 text-gold/80 tracking-widest">{s.tag}</p>
                 <h3 className="font-serif text-2xl mb-4 text-white">{s.name}</h3>
-                <p className="font-sans text-sm font-light text-muted-foreground leading-relaxed">{s.desc}</p>
+                <p className="text-body text-sm">{s.desc}</p>
               </div>
             </motion.div>
           ))}
@@ -125,9 +125,9 @@ export default function Services() {
 
         {/* CTA */}
         <section className="py-24 text-center border-t border-gold/10 bg-black">
-          <p className="section-label mb-4 text-gold">Begin Your Celebration</p>
-          <h2 className="font-serif text-4xl lg:text-6xl mb-6 text-white">Ready to start planning?</h2>
-          <p className="font-sans font-light text-muted-foreground text-sm mb-10 max-w-md mx-auto">
+          <p className="section-label mb-4 text-gold justify-center">Begin Your Celebration</p>
+          <h2 className="text-display text-4xl lg:text-6xl mb-6 text-white">Ready to start planning?</h2>
+          <p className="text-body text-sm mb-10 max-w-md mx-auto">
             Every great celebration begins with a single conversation. Tell us your vision and we&rsquo;ll tell you what&rsquo;s possible.
           </p>
           <Link href="/contact">

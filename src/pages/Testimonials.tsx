@@ -55,7 +55,7 @@ export default function Testimonials() {
         <div className="absolute inset-0 z-10" style={{ background: "radial-gradient(circle at 50% 100%, rgba(212, 175, 55, 0.3) 0%, transparent 60%), linear-gradient(to top, rgba(5,5,5,1) 0%, rgba(5,5,5,0.2) 50%, rgba(5,5,5,0.6) 100%)" }} />
         <div className="relative max-w-screen-xl mx-auto px-6 lg:px-12 z-20">
           <motion.p className="section-label mb-4 text-gold" initial={{ opacity: 0 }} animate={{ opacity: 1 }}>Client Love</motion.p>
-          <motion.h1 className="font-serif text-5xl lg:text-8xl leading-[0.9] text-white" initial={{ opacity: 0, y: 40 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.2, duration: 1 }}>
+          <motion.h1 className="text-display text-5xl lg:text-8xl text-white" initial={{ opacity: 0, y: 40 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.2, duration: 1 }}>
             Words of <em className="not-italic text-gold-gradient">Love</em>
           </motion.h1>
         </div>
@@ -64,7 +64,7 @@ export default function Testimonials() {
       <div className="max-w-screen-xl mx-auto px-6 lg:px-12 py-16">
         {/* Intro quote */}
         <div className="border-b border-border/40 pb-16 mb-16 text-center">
-          <p className="font-serif text-xl lg:text-2xl italic text-muted-foreground max-w-3xl mx-auto leading-relaxed">
+          <p className="text-quote text-xl lg:text-2xl text-muted-foreground max-w-3xl mx-auto">
             &ldquo;The greatest measure of our work is not the photographs — it&rsquo;s the way our couples feel when they close their eyes and remember their day.&rdquo;
           </p>
         </div>
@@ -89,7 +89,7 @@ export default function Testimonials() {
               <div className="flex gap-1 mb-4 text-gold">
                 {[...Array(5)].map((_, i) => <span key={i}>★</span>)}
               </div>
-              <p className="font-sans text-sm font-light leading-relaxed text-foreground mb-8" style={{ lineHeight: "1.9" }}>
+              <p className="text-quote text-base lg:text-lg text-foreground mb-8">
                 {t.quote}
               </p>
               <div className="h-px mb-5 bg-gold/20" />
@@ -109,8 +109,8 @@ export default function Testimonials() {
 
         {/* CTA */}
         <div className="mt-24 py-20 text-center border-t border-gold/10">
-          <p className="section-label mb-4 text-gold">Begin Your Story</p>
-          <h2 className="font-serif text-4xl lg:text-5xl mb-6 text-white">Ready to become part of the Alankaran story?</h2>
+          <p className="section-label mb-4 text-gold justify-center">Begin Your Story</p>
+          <h2 className="text-display text-4xl lg:text-5xl mb-6 text-white">Ready to become part of the Alankaran story?</h2>
           <motion.a href="/contact">
             <motion.button
               className="px-10 py-4 bg-gold text-background section-label hover:bg-gold/90 hover:gold-glow transition-all"

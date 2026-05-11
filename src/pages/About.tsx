@@ -64,7 +64,7 @@ export default function About() {
             About Alankaran
           </motion.p>
           <motion.h1
-            className="font-serif text-5xl lg:text-8xl leading-[0.9] tracking-tight text-white"
+            className="text-display text-5xl lg:text-8xl text-white"
             initial={{ opacity: 0, y: 40 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 1, delay: 0.2 }}
@@ -79,14 +79,14 @@ export default function About() {
         <section className="py-24 lg:py-32 grid grid-cols-1 lg:grid-cols-2 gap-16">
           <div>
             <p className="section-label mb-6 gsap-reveal text-gold">Origin</p>
-            <h2 className="font-serif text-4xl lg:text-5xl leading-tight mb-8 gsap-reveal text-white">
+            <h2 className="text-display text-4xl lg:text-5xl mb-8 gsap-reveal text-white">
               Born from the grandeur of<br />
               <em className="not-italic text-gold-gradient">royal Indian celebrations</em>
             </h2>
-            <p className="font-sans font-light text-muted-foreground leading-relaxed gsap-reveal text-sm mb-6">
+            <p className="text-body leading-relaxed gsap-reveal text-sm mb-6">
               Founded at the intersection of Indian heritage and contemporary editorial beauty, Alankaran has redefined luxury wedding celebrations across India and beyond. What began as a singular vision — to restore the grandeur of royal Indian weddings for the modern age — has grown into one of the country's most coveted wedding design studios.
             </p>
-            <p className="font-sans font-light text-muted-foreground leading-relaxed gsap-reveal text-sm">
+            <p className="text-body leading-relaxed gsap-reveal text-sm">
               We work with couples who understand that a wedding is not merely a ceremony. It is a composed experience — layers of light, fragrance, texture, and ceremony woven into a singular, unrepeatable moment in time.
             </p>
           </div>
@@ -105,11 +105,11 @@ export default function About() {
         {/* Philosophy */}
         <section className="py-24 lg:py-32 text-center relative overflow-hidden">
           <div className="absolute inset-0 bg-[radial-gradient(circle_at_50%_50%,rgba(212,175,55,0.05),transparent_70%)]" />
-          <p className="section-label mb-6 gsap-reveal text-gold relative z-10">Our Philosophy</p>
-          <blockquote className="font-serif text-3xl lg:text-5xl leading-tight max-w-4xl mx-auto gsap-reveal text-white relative z-10">
+          <p className="section-label mb-6 gsap-reveal text-gold relative z-10 justify-center">Our Philosophy</p>
+          <blockquote className="text-display text-3xl lg:text-5xl max-w-4xl mx-auto gsap-reveal text-white relative z-10">
             &ldquo;We don&rsquo;t decorate spaces &mdash; we compose experiences.&rdquo;
           </blockquote>
-          <p className="font-sans font-light text-muted-foreground mt-8 max-w-2xl mx-auto text-sm leading-relaxed gsap-reveal relative z-10">
+          <p className="text-body mt-8 max-w-2xl mx-auto text-sm gsap-reveal relative z-10">
             Every floral arrangement, every drape of silk, every placement of candlelight is an intentional creative act. We believe that great wedding design should be felt as much as it is seen — in the warmth of a room, in the scent of jasmine, in the hush before a ceremony begins.
           </p>
         </section>
@@ -125,7 +125,7 @@ export default function About() {
             >
               <div className="h-px mb-6 bg-gold/20 group-hover:bg-gold/40 transition-colors" />
               <h3 className="font-serif text-xl mb-3 text-white">{v.title}</h3>
-              <p className="font-sans text-sm font-light text-muted-foreground leading-relaxed">{v.body}</p>
+              <p className="text-body text-sm">{v.body}</p>
             </motion.div>
           ))}
         </section>
@@ -137,13 +137,13 @@ export default function About() {
           </div>
           <div>
             <p className="section-label mb-6 gsap-reveal text-gold">Heritage</p>
-            <h2 className="font-serif text-4xl lg:text-5xl leading-tight mb-6 gsap-reveal text-white">
+            <h2 className="text-display text-4xl lg:text-5xl mb-6 gsap-reveal text-white">
               Rooted in centuries<br />of Indian craft tradition
             </h2>
-            <p className="font-sans font-light text-muted-foreground text-sm leading-relaxed mb-6 gsap-reveal">
+            <p className="text-body text-sm mb-6 gsap-reveal">
               Indian weddings are among the world's most elaborate and emotionally rich ceremonies. Our work draws from this extraordinary heritage — the geometry of Mughal gardens, the chromatic opulence of Rajputana courts, the fragrant devotion of temple floristry.
             </p>
-            <p className="font-sans font-light text-muted-foreground text-sm leading-relaxed gsap-reveal">
+            <p className="text-body text-sm gsap-reveal">
               We carry these traditions forward not as reproductions, but as living interpretations — reimagined for couples who honor the past while standing firmly in the present.
             </p>
           </div>
@@ -157,15 +157,15 @@ export default function About() {
             </div>
             <div className="lg:col-span-2 flex flex-col justify-center">
               <p className="section-label mb-4 gsap-reveal text-gold">Creative Director</p>
-              <h2 className="font-serif text-4xl lg:text-5xl mb-6 gsap-reveal text-white">Priya Sharma</h2>
-              <p className="font-sans font-light text-muted-foreground text-sm leading-relaxed mb-6 gsap-reveal">
+              <h2 className="text-display text-4xl lg:text-5xl mb-6 gsap-reveal text-white">Priya Sharma</h2>
+              <p className="text-body text-sm mb-6 gsap-reveal">
                 With over fifteen years devoted to the art of celebration, Priya Sharma founded Alankaran with a singular conviction: that a wedding should be indistinguishable from great art. Trained in art direction and with roots in classical Indian design, she brings an editorial precision and emotional depth to every project.
               </p>
-              <p className="font-sans font-light text-muted-foreground text-sm leading-relaxed mb-8 gsap-reveal">
+              <p className="text-body text-sm mb-8 gsap-reveal">
                 Her work has been featured in Vogue India, Harper's Bazaar Bride, and Architectural Digest. She has designed weddings across Udaipur, Jaipur, Mumbai, Goa, and destinations including London, Dubai, and the Maldives.
               </p>
               <div className="h-px mb-6 bg-gold/20" />
-              <p className="font-serif text-lg italic text-gold/80 gsap-reveal">
+              <p className="text-quote text-lg text-gold/80 gsap-reveal">
                 &ldquo;Every couple deserves a wedding that feels like the most beautiful version of themselves.&rdquo;
               </p>
             </div>
@@ -175,8 +175,8 @@ export default function About() {
 
       {/* CTA */}
       <div className="py-24 text-center border-t border-gold/10 bg-black">
-        <p className="section-label mb-4 text-gold">Ready to Begin?</p>
-        <h3 className="font-serif text-4xl mb-8 text-white">Let&rsquo;s craft your story together.</h3>
+        <p className="section-label mb-4 text-gold justify-center">Ready to Begin?</p>
+        <h3 className="text-display text-4xl mb-8 text-white">Let&rsquo;s craft your story together.</h3>
         <Link href="/contact">
           <motion.button
             className="px-10 py-4 bg-gold text-background section-label hover:bg-gold/90 hover:gold-glow transition-all"

@@ -60,7 +60,7 @@ export default function Gallery() {
         <div className="absolute inset-0 z-10" style={{ background: "radial-gradient(circle at 50% 100%, rgba(212, 175, 55, 0.3) 0%, transparent 60%), linear-gradient(to top, rgba(5,5,5,1) 0%, rgba(5,5,5,0.2) 50%, rgba(5,5,5,0.6) 100%)" }} />
         <div className="relative max-w-screen-xl mx-auto px-6 lg:px-12 z-20">
           <motion.p className="section-label mb-4 text-gold" initial={{ opacity: 0 }} animate={{ opacity: 1 }}>Portfolio</motion.p>
-          <motion.h1 className="font-serif text-5xl lg:text-8xl leading-[0.9] text-white" initial={{ opacity: 0, y: 40 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.2, duration: 1 }}>
+          <motion.h1 className="text-display text-5xl lg:text-8xl text-white" initial={{ opacity: 0, y: 40 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.2, duration: 1 }}>
             A Visual <em className="not-italic text-gold-gradient">Anthology</em>
           </motion.h1>
         </div>
@@ -109,7 +109,7 @@ export default function Gallery() {
                   <div
                     className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-500 flex items-end p-4 bg-gradient-to-t from-black via-black/50 to-transparent"
                   >
-                    <p className="font-sans text-xs text-gold font-light">{item.label}</p>
+                    <p className="text-body text-[11px] text-gold">{item.label}</p>
                   </div>
                 </div>
               </motion.div>
@@ -137,7 +137,7 @@ export default function Gallery() {
                 animate={{ scale: 1 }}
                 exit={{ scale: 0.9 }}
               />
-              <p className="font-sans text-xs font-light text-white/70 mt-3 text-center">
+               <p className="text-body text-xs text-white/70 mt-3 text-center">
                 {filtered[lightboxIndex]?.label}
               </p>
               {/* Controls */}

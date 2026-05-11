@@ -63,10 +63,10 @@ export default function Contact() {
         <div className="absolute inset-0 z-10" style={{ background: "radial-gradient(circle at 50% 100%, rgba(212, 175, 55, 0.3) 0%, transparent 60%), linear-gradient(to top, rgba(5,5,5,1) 0%, rgba(5,5,5,0.2) 50%, rgba(5,5,5,0.6) 100%)" }} />
         <div className="relative max-w-screen-xl mx-auto px-6 lg:px-12 z-20">
           <motion.p className="section-label mb-4 text-gold" initial={{ opacity: 0 }} animate={{ opacity: 1 }}>Get in Touch</motion.p>
-          <motion.h1 className="font-serif text-5xl lg:text-8xl leading-[0.9] text-white" initial={{ opacity: 0, y: 40 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.2, duration: 1 }}>
+          <motion.h1 className="text-display text-5xl lg:text-8xl text-white" initial={{ opacity: 0, y: 40 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.2, duration: 1 }}>
             Begin Your <em className="not-italic text-gold-gradient">Story</em>
           </motion.h1>
-          <motion.p className="font-sans font-light text-muted-foreground mt-4 text-sm" initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.5 }}>
+          <motion.p className="text-body mt-4 text-sm" initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.5 }}>
             Every great celebration begins with a single conversation.
           </motion.p>
         </div>
@@ -87,8 +87,8 @@ export default function Contact() {
                   data-testid="success-message"
                 >
                   <div className="font-serif text-5xl mb-4 text-gold">✦</div>
-                  <h3 className="font-serif text-3xl mb-4 text-white">Thank You</h3>
-                  <p className="font-sans font-light text-muted-foreground text-sm leading-relaxed max-w-md mx-auto">
+                  <h3 className="text-display text-3xl mb-4 text-white">Thank You</h3>
+                  <p className="text-body text-sm max-w-md mx-auto">
                     Your inquiry has been received. Our team will be in touch within 24 hours to begin crafting your celebration.
                   </p>
                 </motion.div>
@@ -246,25 +246,25 @@ export default function Contact() {
             <div className="space-y-6">
               <div>
                 <p className="section-label mb-1 text-gold/80">Email</p>
-                <p className="font-sans text-sm font-light text-foreground">chaitanya@alankaran.com</p>
-                <p className="font-sans text-sm font-light text-foreground">chandrika@alankaran.com</p>
+                <p className="text-body text-sm text-foreground">chaitanya@alankaran.com</p>
+                <p className="text-body text-sm text-foreground">chandrika@alankaran.com</p>
                 <div className="h-px mt-4 bg-gold/20" />
               </div>
               <div>
                 <p className="section-label mb-1 text-gold/80">Phone</p>
-                <p className="font-sans text-sm font-light text-foreground">+91 89776 11886</p>
-                <p className="font-sans text-sm font-light text-foreground">+91 91772 10150</p>
-                <p className="font-sans text-sm font-light text-foreground">+91 88854 41188</p>
+                <p className="text-body text-sm text-foreground">+91 89776 11886</p>
+                <p className="text-body text-sm text-foreground">+91 91772 10150</p>
+                <p className="text-body text-sm text-foreground">+91 88854 41188</p>
                 <div className="h-px mt-4 bg-gold/20" />
               </div>
               <div>
                 <p className="section-label mb-1 text-gold/80">Address</p>
-                <p className="font-sans text-sm font-light text-foreground">Plot no: 78, TNGO's Colony Phase 2, Financial District, Gachibowli, Hyderabad, Telangana 500046</p>
+                <p className="text-body text-sm text-foreground">Plot no: 78, TNGO's Colony Phase 2, Financial District, Gachibowli, Hyderabad, Telangana 500046</p>
                 <div className="h-px mt-4 bg-gold/20" />
               </div>
               <div>
                 <p className="section-label mb-1 text-gold/80">Working Hours</p>
-                <p className="font-sans text-sm font-light text-foreground">Monday–Saturday, 10:00 AM – 7:00 PM IST</p>
+                <p className="text-body text-sm text-foreground">Monday–Saturday, 10:00 AM – 7:00 PM IST</p>
                 <div className="h-px mt-4 bg-gold/20" />
               </div>
 
@@ -287,9 +287,9 @@ export default function Contact() {
 
               <div className="pt-2">
                 <p className="section-label mb-4">Our Studios</p>
-                <p className="font-sans text-sm font-light text-muted-foreground">Hyderabad — Headquarters</p>
-                <p className="font-sans text-sm font-light text-muted-foreground">Delhi — Design Studio</p>
-                <p className="font-sans text-sm font-light text-muted-foreground">Jaipur — Creative Studio</p>
+                <p className="text-body text-sm">Hyderabad — Headquarters</p>
+                <p className="text-body text-sm">Delhi — Design Studio</p>
+                <p className="text-body text-sm">Jaipur — Creative Studio</p>
               </div>
             </div>
           </div>
@@ -300,7 +300,7 @@ export default function Contact() {
       <div className="max-w-screen-xl mx-auto px-6 lg:px-12 pb-20">
         <div className="h-px mb-12 bg-gold/20" />
         <p className="section-label mb-4 text-gold">Find Us</p>
-        <h3 className="font-serif text-2xl lg:text-3xl mb-6 text-white">Our Hyderabad Headquarters</h3>
+        <h3 className="text-display text-2xl lg:text-3xl mb-6 text-white">Our Hyderabad Headquarters</h3>
         <div
           className="w-full overflow-hidden border border-gold/30"
           style={{ height: "440px" }}

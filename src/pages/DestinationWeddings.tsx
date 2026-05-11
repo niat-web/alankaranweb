@@ -44,7 +44,7 @@ export default function DestinationWeddings() {
         <div className="absolute inset-0 z-10" style={{ background: "radial-gradient(circle at 50% 100%, rgba(212, 175, 55, 0.3) 0%, transparent 60%), linear-gradient(to top, rgba(5,5,5,1) 0%, rgba(5,5,5,0.2) 50%, rgba(5,5,5,0.6) 100%)" }} />
         <div className="relative max-w-screen-xl mx-auto px-6 lg:px-12 z-20">
           <motion.p className="section-label mb-4 text-gold" initial={{ opacity: 0 }} animate={{ opacity: 1 }}>Destination Weddings</motion.p>
-          <motion.h1 className="font-serif text-5xl lg:text-8xl leading-[0.9] text-white" initial={{ opacity: 0, y: 40 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.2, duration: 1 }}>
+          <motion.h1 className="text-display text-5xl lg:text-8xl text-white" initial={{ opacity: 0, y: 40 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.2, duration: 1 }}>
             Love Beyond<br /><em className="not-italic text-gold-gradient">Borders</em>
           </motion.h1>
         </div>
@@ -54,7 +54,7 @@ export default function DestinationWeddings() {
         {/* Intro */}
         <section className="py-24 border-b border-gold/10 text-center relative overflow-hidden">
           <div className="absolute inset-0 bg-[radial-gradient(circle_at_50%_50%,rgba(212,175,55,0.05),transparent_70%)]" />
-          <p className="font-serif text-2xl lg:text-3xl italic text-gold/80 max-w-4xl mx-auto leading-relaxed relative z-10">
+          <p className="text-quote text-2xl lg:text-3xl text-gold/80 max-w-4xl mx-auto relative z-10">
             &ldquo;We craft unforgettable wedding experiences in India&rsquo;s most iconic destinations and beyond — wherever the world calls, we follow.&rdquo;
           </p>
         </section>
@@ -78,7 +78,7 @@ export default function DestinationWeddings() {
                 </div>
                 <div className="p-8">
                   <h3 className="font-serif text-2xl mb-2 text-white">{d.name}</h3>
-                  <p className="font-sans text-xs font-light text-muted-foreground leading-relaxed mb-4">{d.sub}</p>
+                  <p className="text-body text-xs mb-4">{d.sub}</p>
                   <p className="section-label text-gold tracking-widest">{d.detail}</p>
                 </div>
               </motion.div>
@@ -88,8 +88,8 @@ export default function DestinationWeddings() {
 
         {/* Timeline */}
         <section className="py-24 border-t border-gold/10">
-          <p className="section-label mb-4 text-center text-gold">Our Process</p>
-          <h2 className="font-serif text-4xl lg:text-5xl text-center mb-24 text-white">Planning Your Destination Wedding</h2>
+          <p className="section-label mb-4 text-center text-gold justify-center">Our Process</p>
+          <h2 className="text-display text-4xl lg:text-5xl text-center mb-24 text-white">Planning Your Destination Wedding</h2>
           <div className="grid grid-cols-1 md:grid-cols-5 gap-8">
             {timeline.map((t, i) => (
               <motion.div
@@ -104,7 +104,7 @@ export default function DestinationWeddings() {
                 <div className="font-serif text-5xl mb-4 text-gold/40 group-hover:text-gold transition-colors">{t.step}</div>
                 <div className="h-px mb-6 bg-gold/20" />
                 <h3 className="font-serif text-xl mb-3 text-white">{t.title}</h3>
-                <p className="font-sans text-sm font-light text-muted-foreground leading-relaxed px-4 md:px-0">{t.desc}</p>
+                <p className="text-body text-sm px-4 md:px-0">{t.desc}</p>
               </motion.div>
             ))}
           </div>
@@ -113,7 +113,7 @@ export default function DestinationWeddings() {
         {/* Venue showcase */}
         <section className="py-24 border-t border-gold/10">
           <p className="section-label mb-4 text-gold">Venue Styling</p>
-          <h2 className="font-serif text-3xl lg:text-5xl mb-12 text-white">Every Venue Becomes a Canvas</h2>
+          <h2 className="text-display text-3xl lg:text-5xl mb-12 text-white">Every Venue Becomes a Canvas</h2>
           <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
             {[0, 1, 2, 3].map((i) => (
               <div key={i} className={`overflow-hidden glass-card p-1 ${i === 0 ? "col-span-2 row-span-2 aspect-square" : "aspect-square"} group`}>
@@ -125,9 +125,9 @@ export default function DestinationWeddings() {
 
         {/* CTA */}
         <section className="py-24 text-center border-t border-gold/10 bg-black">
-          <p className="section-label mb-4 text-gold">Start Planning</p>
-          <h2 className="font-serif text-4xl lg:text-5xl mb-6 text-white">Plan Your Destination Wedding</h2>
-          <p className="font-sans font-light text-muted-foreground text-sm mb-10 max-w-md mx-auto">
+          <p className="section-label mb-4 text-gold justify-center">Start Planning</p>
+          <h2 className="text-display text-4xl lg:text-5xl mb-6 text-white">Plan Your Destination Wedding</h2>
+          <p className="text-body text-sm mb-10 max-w-md mx-auto">
             Tell us your dream destination and we&rsquo;ll take care of everything from concept to celebration.
           </p>
           <Link href="/contact">

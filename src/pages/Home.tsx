@@ -202,7 +202,7 @@ export default function Home() {
           </motion.div>
 
           <motion.h1
-            className="font-serif text-5xl md:text-7xl lg:text-[6.5rem] leading-[1.0] tracking-tight text-white mb-8"
+            className="text-display text-5xl md:text-7xl lg:text-[6.5rem] text-white mb-8"
             style={{ x: heroMoveX, y: heroMoveY }}
             initial={{ opacity: 0, y: 40 }}
             animate={{ opacity: 1, y: 0 }}
@@ -214,7 +214,7 @@ export default function Home() {
           </motion.h1>
 
           <motion.p
-            className="font-sans font-light text-muted-foreground max-w-2xl mx-auto text-base md:text-lg leading-relaxed mb-10"
+            className="text-body max-w-2xl mx-auto text-base md:text-lg mb-10"
             initial={{ opacity: 0, y: 30 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 1, delay: 0.7 }}
@@ -281,7 +281,7 @@ export default function Home() {
           </div>
           <div className="col-span-2 md:col-span-1 flex flex-col justify-center items-start px-4 md:px-8">
             <p className="section-label mb-4 text-gold">Our Work</p>
-            <h2 className="font-serif text-5xl lg:text-7xl leading-[0.95] tracking-tight mb-6">
+            <h2 className="text-display text-5xl lg:text-7xl mb-6">
               Crafted<br />With<br /><em className="not-italic text-gold-gradient">Intention</em>
             </h2>
             <p className="font-sans font-light text-muted-foreground text-sm leading-relaxed mb-6">
@@ -302,7 +302,7 @@ export default function Home() {
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
           <div>
             <p className="section-label mb-6 reveal-text text-gold">Our Philosophy</p>
-            <h2 className="font-serif text-4xl lg:text-6xl leading-[1.0] tracking-tight mb-8 reveal-text">
+            <h2 className="text-display text-4xl lg:text-6xl mb-8 reveal-text">
               Where Heritage Meets<br />
               <em className="not-italic text-gold-gradient">Modern Romance</em>
             </h2>
@@ -325,7 +325,7 @@ export default function Home() {
             ].map((text, i) => (
               <div key={i} className="reveal-text">
                 <div className="h-px mb-4" style={{ background: "hsl(45 30% 80%)" }} />
-                <p className="font-serif text-lg lg:text-xl leading-relaxed" style={{ fontStyle: "italic" }}>
+                <p className="text-quote text-lg lg:text-xl text-foreground">
                   &ldquo;{text}&rdquo;
                 </p>
               </div>
@@ -339,8 +339,8 @@ export default function Home() {
         <div className="absolute inset-0 bg-luxury-gradient opacity-50 z-0" />
         <div className="max-w-screen-xl mx-auto px-6 lg:px-12 relative z-10">
           <div className="text-center mb-16">
-            <p className="section-label mb-4 text-gold">What We Do</p>
-            <h2 className="font-serif text-4xl lg:text-6xl tracking-tight">Signature Services</h2>
+            <p className="section-label mb-4 text-gold justify-center">What We Do</p>
+            <h2 className="text-display text-4xl lg:text-6xl">Signature Services</h2>
           </div>
           <div
             ref={servicesRef}
@@ -361,8 +361,8 @@ export default function Home() {
                   className="w-full aspect-[4/3] mb-4 relative z-10"
                   style={{ backgroundImage: `url(${images[i % images.length]})`, backgroundSize: "cover", backgroundPosition: "center" }}
                 />
-                <h3 className="font-serif text-base mb-2">{s.name}</h3>
-                <p className="font-sans text-xs leading-relaxed text-muted-foreground" style={{ fontWeight: 300 }}>
+                <h3 className="font-serif text-lg mb-2 text-white">{s.name}</h3>
+                <p className="text-body text-[13px]">
                   {s.desc}
                 </p>
               </motion.div>
@@ -385,8 +385,8 @@ export default function Home() {
       {/* ─── ROYAL THEMES ─── */}
       <section className="py-24 lg:py-32">
         <div className="max-w-screen-xl mx-auto px-6 lg:px-12">
-          <p className="section-label mb-4 text-center text-gold">Collections</p>
-          <h2 className="font-serif text-4xl lg:text-6xl text-center mb-16">Royal Wedding Themes</h2>
+          <p className="section-label mb-4 justify-center text-gold">Collections</p>
+          <h2 className="text-display text-4xl lg:text-6xl text-center mb-16">Royal Wedding Themes</h2>
           <div className="flex overflow-x-auto gap-4 pb-4 snap-x snap-mandatory scrollbar-hide">
             {themes.map((t, i) => (
               <motion.div
@@ -424,11 +424,11 @@ export default function Home() {
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
             <div>
               <p className="section-label mb-4 text-gold">Immersive Design</p>
-              <h2 className="font-serif text-4xl lg:text-6xl leading-tight mb-6">
+              <h2 className="text-display text-4xl lg:text-6xl mb-6">
                 Experience the<br />
                 <em className="not-italic text-gold-gradient">Extraordinary</em>
               </h2>
-              <p className="font-sans font-light text-muted-foreground text-sm leading-relaxed mb-8 max-w-md">
+              <p className="text-body text-sm mb-8 max-w-md">
                 Our design process is tactile, immersive, and deeply considered. Every material is chosen not just to be seen, but to be felt.
               </p>
               <Link href="/services">
@@ -488,8 +488,8 @@ export default function Home() {
       <section className="py-24 lg:py-32">
         <div className="max-w-screen-xl mx-auto px-6 lg:px-12">
           <div className="text-center mb-16">
-            <p className="section-label mb-4 text-gold">Real Weddings</p>
-            <h2 className="font-serif text-4xl lg:text-6xl">Wedding Stories</h2>
+            <p className="section-label mb-4 text-gold justify-center">Real Weddings</p>
+            <h2 className="text-display text-4xl lg:text-6xl">Wedding Stories</h2>
           </div>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
             {stories.map((s, i) => (
@@ -504,7 +504,7 @@ export default function Home() {
                 <div className="absolute bottom-0 left-0 w-full p-6 z-20">
                   <p className="section-label mb-2 text-gold/80">{s.date} — {s.location}</p>
                   <h3 className="font-serif text-3xl mb-1 text-white">{s.couple}</h3>
-                  <p className="font-sans text-sm text-white/70 font-light">{s.theme}</p>
+                  <p className="text-body text-sm text-white/70">{s.theme}</p>
                 </div>
               </motion.div>
             ))}
@@ -527,9 +527,9 @@ export default function Home() {
       <section className="py-24 lg:py-32 bg-muted/20">
         <div className="max-w-screen-xl mx-auto px-6 lg:px-12">
           <div className="text-center mb-16">
-            <p className="section-label mb-4 text-gold">Cinematic Stories</p>
-            <h2 className="font-serif text-4xl lg:text-5xl mb-4">Captured Moments, Eternal Stories</h2>
-            <p className="font-sans font-light text-muted-foreground text-sm max-w-xl mx-auto">
+            <p className="section-label mb-4 text-gold justify-center">Cinematic Stories</p>
+            <h2 className="text-display text-4xl lg:text-5xl mb-4">Captured Moments, Eternal Stories</h2>
+            <p className="text-body text-sm max-w-xl mx-auto">
               From intimate ceremonies to grand royal celebrations — every frame tells a story.
             </p>
           </div>
@@ -570,8 +570,8 @@ export default function Home() {
       <section className="py-24 lg:py-32 relative border-y border-gold/10 bg-black/40">
         <div className="max-w-screen-xl mx-auto px-6 lg:px-12 relative z-10">
           <div className="text-center mb-20">
-            <p className="section-label mb-4 text-gold">The Experience</p>
-            <h2 className="font-serif text-4xl lg:text-5xl">Your Planning Journey</h2>
+            <p className="section-label mb-4 text-gold justify-center">The Experience</p>
+            <h2 className="text-display text-4xl lg:text-5xl">Your Planning Journey</h2>
           </div>
           <div className="relative">
             {/* Horizontal Line (Desktop) */}
@@ -600,7 +600,7 @@ export default function Home() {
                   </div>
                   <div>
                     <h3 className="font-serif text-xl md:text-2xl mb-2 text-white group-hover:text-gold transition-colors">{item.title}</h3>
-                    <p className="font-sans text-xs text-muted-foreground font-light px-2">{item.desc}</p>
+                    <p className="text-body text-xs px-2">{item.desc}</p>
                   </div>
                 </motion.div>
               ))}
@@ -613,8 +613,8 @@ export default function Home() {
       <section className="py-24 lg:py-32 relative">
         <div className="max-w-screen-xl mx-auto px-6 lg:px-12 relative z-10">
           <div className="text-center mb-16">
-            <p className="section-label mb-4 text-gold">Words of Love</p>
-            <h2 className="font-serif text-4xl lg:text-5xl">What Our Couples Say</h2>
+            <p className="section-label mb-4 text-gold justify-center">Words of Love</p>
+            <h2 className="text-display text-4xl lg:text-5xl">What Our Couples Say</h2>
           </div>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
             {testimonials.map((t, i) => (
@@ -631,8 +631,8 @@ export default function Home() {
                 <div className="flex gap-1 mb-4 text-gold">
                   {[...Array(5)].map((_, i) => <span key={i}>★</span>)}
                 </div>
-                <p className="font-sans text-sm leading-relaxed text-foreground mb-6 font-light">
-                  {t.text}
+                <p className="text-quote text-base lg:text-lg text-foreground mb-6">
+                  &ldquo;{t.text}&rdquo;
                 </p>
                 <div className="h-px mb-4 bg-gold/20" />
                 <div className="flex items-center gap-4">
@@ -668,7 +668,7 @@ export default function Home() {
         <div className="absolute inset-0 bg-luxury-gradient opacity-60 z-0" />
         <div className="relative z-10 flex flex-col items-center">
           <motion.p
-            className="section-label mb-6 text-gold"
+            className="section-label mb-6 text-gold justify-center"
             initial={{ opacity: 0 }}
             whileInView={{ opacity: 1 }}
             viewport={{ once: true }}
@@ -676,7 +676,7 @@ export default function Home() {
             Begin Your Journey
           </motion.p>
           <motion.h2
-            className="font-serif text-4xl lg:text-7xl mb-6 text-white"
+            className="text-display text-4xl lg:text-7xl mb-6 text-white"
             initial={{ opacity: 0, y: 30 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
@@ -685,7 +685,7 @@ export default function Home() {
             Begin Your Story<br />With Us
           </motion.h2>
           <motion.p
-            className="font-sans font-light mb-10 text-lg max-w-md text-muted-foreground"
+            className="text-body mb-10 text-lg max-w-md"
             initial={{ opacity: 0 }}
             whileInView={{ opacity: 1 }}
             viewport={{ once: true }}
