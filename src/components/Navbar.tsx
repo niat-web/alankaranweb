@@ -63,11 +63,11 @@ export default function Navbar() {
           </Link>
 
           {/* Desktop Nav - Centered */}
-          <div className="hidden lg:flex absolute left-1/2 -translate-x-1/2 items-center gap-10">
-            {navLinks.slice(0, 8).map((link) => (
+          <div className="hidden lg:flex absolute left-1/2 -translate-x-1/2 items-center gap-8 whitespace-nowrap">
+            {navLinks.map((link) => (
               <Link key={link.href} href={link.href}>
                 <motion.span
-                  className={`group section-label relative cursor-pointer transition-colors duration-300 pb-1 text-[9px] ${
+                  className={`group relative cursor-pointer transition-colors duration-300 pb-1 text-[10px] tracking-[0.2em] uppercase font-medium ${
                     location === link.href
                       ? "text-gold"
                       : "text-white/70 hover:text-white"
