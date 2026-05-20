@@ -61,7 +61,7 @@ export default function WeddingStories() {
       <section className="relative h-[65vh] flex items-end pb-20 overflow-hidden">
         <div className="absolute inset-0 bg-black/40 z-10" />
         <div className="absolute inset-0 z-0" style={{ backgroundImage: `url(${images[0]})`, backgroundSize: "cover", backgroundPosition: "center" }} />
-        <div className="absolute inset-0 z-10" style={{ background: "radial-gradient(circle at 50% 100%, rgba(212, 175, 55, 0.3) 0%, transparent 60%), linear-gradient(to top, rgba(5,5,5,1) 0%, rgba(5,5,5,0.2) 50%, rgba(5,5,5,0.6) 100%)" }} />
+        <div className="absolute inset-0 z-10" style={{ background: "radial-gradient(circle at 50% 100%, rgba(240, 128, 128, 0.2) 0%, transparent 60%), linear-gradient(to top, rgba(250,246,242,1) 0%, rgba(10,31,68,0.1) 50%, rgba(10,31,68,0.4) 100%)" }} />
         <div className="relative max-w-screen-xl mx-auto px-6 lg:px-12 z-20">
           <motion.p className="section-label mb-4 text-gold" initial={{ opacity: 0 }} animate={{ opacity: 1 }}>Real Weddings</motion.p>
           <motion.h1 className="text-display text-5xl lg:text-8xl text-white" initial={{ opacity: 0, y: 40 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.2, duration: 1 }}>
@@ -78,7 +78,7 @@ export default function WeddingStories() {
             <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-start mb-12">
               <div>
                 <p className="section-label mb-4 text-gold">{s.date} — {s.location}</p>
-                <h2 className="text-display text-4xl lg:text-6xl mb-4 text-white">
+                <h2 className="text-display text-4xl lg:text-6xl mb-4 text-foreground">
                   <motion.span
                     initial={{ opacity: 0, y: 30 }}
                     whileInView={{ opacity: 1, y: 0 }}
@@ -134,14 +134,14 @@ export default function WeddingStories() {
         {/* CTA */}
         <section className="py-24 text-center">
           <p className="section-label mb-4 text-gold justify-center">Your Story Awaits</p>
-          <h2 className="text-display text-4xl lg:text-5xl mb-6 text-white">Ready to write your chapter?</h2>
+          <h2 className="text-display text-4xl lg:text-5xl mb-6 text-foreground">Ready to write your chapter?</h2>
           <Link href="/contact">
             <motion.button
-              className="px-10 py-4 bg-gold text-background section-label hover:bg-gold/90 hover:gold-glow transition-all"
+              className="px-10 py-4 bg-gold text-white font-medium tracking-widest text-xs uppercase rounded-full hover:bg-gold/90 hover:gold-glow transition-all"
               whileHover={{ scale: 1.03 }}
               data-testid="btn-stories-contact"
             >
-              Begin Your Story
+              Begin Your Story →
             </motion.button>
           </Link>
         </section>

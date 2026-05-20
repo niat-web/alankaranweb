@@ -133,7 +133,7 @@ export default function Footer() {
                 href="https://api.whatsapp.com/send/?phone=918977611886&text=Hi%21+Can+you+provide+me+with+more+information+on+your+event+planning+services%3F&type=phone_number&app_absent=0"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 font-sans text-xs section-label px-3 py-2 mt-1 bg-green-900/40 text-green-100 hover:bg-green-800/60 transition-colors rounded-sm"
+                className="inline-flex items-center gap-2 font-sans text-xs section-label px-3 py-2 mt-1 bg-green-50 text-green-700 border border-green-200 hover:bg-green-100 transition-colors rounded-md"
                 data-testid="link-whatsapp"
               >
                 💬 Chat on WhatsApp
@@ -150,12 +150,12 @@ export default function Footer() {
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
                   placeholder="Your email"
-                  className="flex-1 px-3 py-2 text-xs font-sans bg-black/40 border border-gold/30 focus:border-gold focus:outline-none focus:ring-1 focus:ring-gold/50 text-white transition-all placeholder:text-muted-foreground"
+                  className="flex-1 px-3 py-2 text-xs font-sans bg-white border border-border focus:border-gold focus:outline-none focus:ring-1 focus:ring-gold/50 text-foreground transition-all placeholder:text-muted-foreground rounded-l-md"
                   data-testid="input-newsletter-email"
                 />
                 <button
                   type="submit"
-                  className="px-4 py-2 section-label transition-all bg-gold text-background hover:bg-gold/90 hover:gold-glow"
+                  className="px-4 py-2 section-label transition-all bg-gold text-white hover:bg-gold/90 hover:gold-glow rounded-r-md"
                   data-testid="btn-newsletter-subscribe"
                 >
                   Join

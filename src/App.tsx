@@ -8,7 +8,6 @@ import { HelmetProvider } from "react-helmet-async";
 import Navbar from "@/components/Navbar";
 import LenisProvider from "@/components/LenisProvider";
 import WhatsAppButton from "@/components/WhatsAppButton";
-import CustomCursor from "@/components/CustomCursor";
 import NotFound from "@/pages/not-found";
 
 const Home = lazy(() => import("@/pages/Home"));
@@ -26,7 +25,7 @@ const queryClient = new QueryClient();
 function PageLoader() {
   return (
     <div
-      className="min-h-screen flex items-center justify-center bg-black"
+      className="min-h-screen flex items-center justify-center bg-background"
     >
       <div className="text-center">
         <p
@@ -107,7 +106,6 @@ function App() {
       <QueryClientProvider client={queryClient}>
         <TooltipProvider>
           <LenisProvider>
-            <CustomCursor />
             <WouterRouter base={import.meta.env.BASE_URL.replace(/\/$/, "")}>
               <Navbar />
               <Router />

@@ -78,7 +78,7 @@ export default function Services() {
       <section className="relative h-[65vh] flex items-end pb-20 overflow-hidden">
         <div className="absolute inset-0 bg-black/40 z-10" />
         <div className="absolute inset-0 z-0" style={{ backgroundImage: `url(${images[0]})`, backgroundSize: "cover", backgroundPosition: "center" }} />
-        <div className="absolute inset-0 z-10" style={{ background: "radial-gradient(circle at 50% 100%, rgba(212, 175, 55, 0.3) 0%, transparent 60%), linear-gradient(to top, rgba(5,5,5,1) 0%, rgba(5,5,5,0.2) 50%, rgba(5,5,5,0.6) 100%)" }} />
+        <div className="absolute inset-0 z-10" style={{ background: "radial-gradient(circle at 50% 100%, rgba(240, 128, 128, 0.2) 0%, transparent 60%), linear-gradient(to top, rgba(250,246,242,1) 0%, rgba(10,31,68,0.1) 50%, rgba(10,31,68,0.4) 100%)" }} />
         <div className="relative max-w-screen-xl mx-auto px-6 lg:px-12 z-20">
           <motion.p className="section-label mb-4 text-gold" initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 0.8 }}>
             What We Offer
@@ -116,27 +116,32 @@ export default function Services() {
               </div>
               <div className="p-8">
                 <p className="section-label mb-3 text-gold/80 tracking-widest">{s.tag}</p>
-                <h3 className="font-serif text-2xl mb-4 text-white">{s.name}</h3>
-                <p className="text-body text-sm">{s.desc}</p>
+                <h3 className="font-serif text-2xl mb-4 text-foreground">{s.name}</h3>
+                <p className="text-body text-sm mb-5">{s.desc}</p>
+                <Link href="/contact">
+                  <span className="inline-flex items-center gap-1 text-xs font-medium text-gold hover:gap-2 transition-all cursor-pointer">
+                    Enquire about this <span aria-hidden>→</span>
+                  </span>
+                </Link>
               </div>
             </motion.div>
           ))}
         </section>
 
         {/* CTA */}
-        <section className="py-24 text-center border-t border-gold/10 bg-black">
+        <section className="py-24 text-center border-t border-border bg-secondary rounded-2xl mb-16">
           <p className="section-label mb-4 text-gold justify-center">Begin Your Celebration</p>
-          <h2 className="text-display text-4xl lg:text-6xl mb-6 text-white">Ready to start planning?</h2>
+          <h2 className="text-display text-4xl lg:text-6xl mb-6 text-foreground">Ready to start planning?</h2>
           <p className="text-body text-sm mb-10 max-w-md mx-auto">
             Every great celebration begins with a single conversation. Tell us your vision and we&rsquo;ll tell you what&rsquo;s possible.
           </p>
           <Link href="/contact">
             <motion.button
-              className="px-10 py-4 bg-gold text-background section-label hover:bg-gold/90 hover:gold-glow transition-all"
+              className="px-10 py-4 bg-gold text-white font-medium tracking-widest text-xs uppercase rounded-full hover:bg-gold/90 hover:gold-glow transition-all"
               whileHover={{ scale: 1.03 }}
               data-testid="btn-services-inquire"
             >
-              Request an Inquiry
+              Request an Inquiry →
             </motion.button>
           </Link>
         </section>

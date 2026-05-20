@@ -21,14 +21,11 @@ export default function WhatsAppButton() {
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 8, scale: 0.95 }}
             transition={{ duration: 0.2 }}
-            className="relative max-w-[220px] p-4 glass-card"
-            style={{
-              background: "rgba(5,5,5,0.9)",
-            }}
+            className="relative max-w-[220px] p-4 glass-card rounded-xl"
           >
             <button
               onClick={() => setShowTooltip(false)}
-              className="absolute top-2 right-2 text-gold/60 hover:text-gold transition-colors"
+              className="absolute top-2 right-2 text-muted-foreground hover:text-foreground transition-colors"
               aria-label="Dismiss"
             >
               <X size={12} />
@@ -39,7 +36,7 @@ export default function WhatsAppButton() {
               Chat with us on WhatsApp — we're available Mon–Sat, 10AM–7PM IST.
             </p>
             <div
-              className="absolute -bottom-[1px] right-8 w-3 h-3 rotate-45 bg-[#050505] border-r border-b border-gold/30"
+              className="absolute -bottom-[1px] right-8 w-3 h-3 rotate-45 bg-white border-r border-b border-border"
             />
           </motion.div>
         )}
@@ -50,7 +47,7 @@ export default function WhatsAppButton() {
         onClick={openWhatsApp}
         onMouseEnter={() => setShowTooltip(true)}
         onMouseLeave={() => setShowTooltip(false)}
-        className="flex items-center justify-center w-14 h-14 shadow-lg"
+        className="flex items-center justify-center w-14 h-14 shadow-lg rounded-full"
         style={{ background: "#25D366" }}
         whileHover={{ scale: 1.08 }}
         whileTap={{ scale: 0.95 }}
@@ -73,8 +70,8 @@ export default function WhatsAppButton() {
 
         {/* Pulse ring */}
         <motion.span
-          className="absolute inset-0"
-          style={{ background: "rgba(212, 175, 55, 0.4)", zIndex: -1 }}
+          className="absolute inset-0 rounded-full"
+          style={{ background: "rgba(37, 211, 102, 0.5)", zIndex: -1 }}
           animate={{ scale: [1, 1.4, 1.4], opacity: [0.8, 0, 0] }}
           transition={{ repeat: Infinity, duration: 2.5, ease: "easeOut" }}
         />

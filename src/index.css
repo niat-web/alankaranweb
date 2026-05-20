@@ -71,73 +71,73 @@
 }
 
 :root, .dark {
-  --button-outline: rgba(212, 175, 55, 0.2);
-  --badge-outline: rgba(212, 175, 55, 0.15);
-  --opaque-button-border-intensity: 9;
-  --elevate-1: rgba(255, 255, 255, 0.03);
-  --elevate-2: rgba(255, 255, 255, 0.06);
+  --button-outline: rgba(240, 128, 128, 0.25);
+  --badge-outline: rgba(240, 128, 128, 0.2);
+  --opaque-button-border-intensity: -6;
+  --elevate-1: rgba(10, 31, 68, 0.03);
+  --elevate-2: rgba(10, 31, 68, 0.06);
 
-  /* Core Palette */
-  --background: 0 0% 3%; /* #080808 */
-  --foreground: 40 33% 95%; /* #F8F5EF */
-  --border: 46 65% 20%;
-  
-  --card: 0 0% 5%; /* #0C0C0C */
-  --card-foreground: 40 33% 95%;
-  --card-border: 46 65% 15%;
-  
-  --sidebar: 0 0% 4%;
-  --sidebar-foreground: 40 33% 95%;
-  --sidebar-border: 46 65% 15%;
-  --sidebar-primary: 46 65% 52%;
-  --sidebar-primary-foreground: 0 0% 3%;
-  --sidebar-accent: 45 68% 84%;
-  --sidebar-accent-foreground: 0 0% 3%;
-  --sidebar-ring: 46 65% 52%;
-  
-  --popover: 0 0% 5%;
-  --popover-foreground: 40 33% 95%;
-  --popover-border: 46 65% 15%;
-  
-  --primary: 46 65% 52%; /* Luxury Gold #D4AF37 */
-  --primary-foreground: 0 0% 3%;
-  
-  --secondary: 349 48% 11%; /* Deep Maroon #2B0F14 */
-  --secondary-foreground: 40 33% 95%;
-  
-  --muted: 0 0% 10%;
-  --muted-foreground: 40 14% 67%; /* Muted Text #B8B0A0 */
-  
-  --accent: 45 68% 84%; /* Champagne #F5E6B8 */
-  --accent-foreground: 0 0% 3%;
-  
+  /* Core Palette — Meragi-inspired light theme */
+  --background: 33 33% 96%; /* #FAF6F2 warm cream */
+  --foreground: 220 75% 15%; /* #0A1F44 deep navy */
+  --border: 40 17% 88%; /* #E5E1DA */
+
+  --card: 0 0% 100%; /* #FFFFFF */
+  --card-foreground: 220 75% 15%;
+  --card-border: 40 17% 90%;
+
+  --sidebar: 0 0% 100%;
+  --sidebar-foreground: 220 75% 15%;
+  --sidebar-border: 40 17% 88%;
+  --sidebar-primary: 0 79% 72%; /* coral */
+  --sidebar-primary-foreground: 0 0% 100%;
+  --sidebar-accent: 0 79% 95%; /* coral tint */
+  --sidebar-accent-foreground: 220 75% 15%;
+  --sidebar-ring: 0 79% 72%;
+
+  --popover: 0 0% 100%;
+  --popover-foreground: 220 75% 15%;
+  --popover-border: 40 17% 90%;
+
+  --primary: 0 79% 72%; /* Coral #F08080 */
+  --primary-foreground: 0 0% 100%;
+
+  --secondary: 33 33% 92%; /* slightly darker cream */
+  --secondary-foreground: 220 75% 15%;
+
+  --muted: 33 25% 94%;
+  --muted-foreground: 220 9% 46%; /* #6B7280 cool gray */
+
+  --accent: 0 79% 95%; /* very light coral tint */
+  --accent-foreground: 220 75% 15%;
+
   --destructive: 0 72% 51%;
-  --destructive-foreground: 40 33% 95%;
-  
-  --input: 46 65% 15%;
-  --ring: 46 65% 52%;
-  
-  --chart-1: 46 65% 52%;
-  --chart-2: 349 48% 25%;
-  --chart-3: 45 68% 84%;
-  --chart-4: 215 64% 20%;
-  --chart-5: 0 0% 40%;
+  --destructive-foreground: 0 0% 100%;
+
+  --input: 40 17% 88%;
+  --ring: 0 79% 72%;
+
+  --chart-1: 0 79% 72%;
+  --chart-2: 220 75% 35%;
+  --chart-3: 33 33% 80%;
+  --chart-4: 220 9% 60%;
+  --chart-5: 0 79% 85%;
 
   /* Fonts */
   --app-font-sans: 'Inter', sans-serif;
   --app-font-serif: 'Playfair Display', serif;
   --app-font-script: 'Pinyon Script', cursive;
   --app-font-mono: Menlo, monospace;
-  --radius: 0.25rem;
+  --radius: 0.5rem;
 
-  --shadow-2xs: 0px 2px 8px 0px hsl(0 0% 0% / 0.5);
-  --shadow-xs: 0px 2px 8px 0px hsl(0 0% 0% / 0.6);
-  --shadow-sm: 0px 2px 8px 0px hsl(0 0% 0% / 0.6), 0px 1px 2px -1px hsl(0 0% 0% / 0.4);
-  --shadow: 0px 4px 16px 0px hsl(0 0% 0% / 0.7), 0px 1px 2px -1px hsl(0 0% 0% / 0.5);
-  --shadow-md: 0px 4px 16px 0px hsl(0 0% 0% / 0.7), 0px 2px 4px -1px hsl(0 0% 0% / 0.5);
-  --shadow-lg: 0px 8px 24px 0px hsl(0 0% 0% / 0.8), 0px 4px 6px -1px hsl(0 0% 0% / 0.5);
-  --shadow-xl: 0px 12px 40px 0px hsl(0 0% 0% / 0.9), 0px 8px 10px -1px hsl(0 0% 0% / 0.6);
-  --shadow-2xl: 0px 20px 60px 0px hsl(0 0% 0% / 1);
+  --shadow-2xs: 0px 1px 2px 0px hsl(220 75% 15% / 0.04);
+  --shadow-xs: 0px 1px 3px 0px hsl(220 75% 15% / 0.05);
+  --shadow-sm: 0px 1px 3px 0px hsl(220 75% 15% / 0.06), 0px 1px 2px -1px hsl(220 75% 15% / 0.04);
+  --shadow: 0px 2px 6px 0px hsl(220 75% 15% / 0.07), 0px 1px 2px -1px hsl(220 75% 15% / 0.05);
+  --shadow-md: 0px 4px 12px 0px hsl(220 75% 15% / 0.08), 0px 2px 4px -1px hsl(220 75% 15% / 0.05);
+  --shadow-lg: 0px 8px 24px 0px hsl(220 75% 15% / 0.1), 0px 4px 6px -1px hsl(220 75% 15% / 0.05);
+  --shadow-xl: 0px 12px 32px 0px hsl(220 75% 15% / 0.12), 0px 8px 10px -1px hsl(220 75% 15% / 0.06);
+  --shadow-2xl: 0px 20px 50px 0px hsl(220 75% 15% / 0.15);
 
   --sidebar-primary-border: hsl(var(--sidebar-primary));
   --sidebar-primary-border: hsl(from hsl(var(--sidebar-primary)) h s calc(l + var(--opaque-button-border-intensity)) / alpha);
@@ -166,11 +166,6 @@
     text-rendering: optimizeSpeed;
   }
 
-  @media (pointer: fine) {
-    body, a, button, [role="button"] {
-      cursor: none !important;
-    }
-  }
 }
 
 /*
@@ -208,13 +203,14 @@
   src: local('Pinyon Script');
 }
 
-/* Luxury custom utilities */
+/* Custom utilities — light theme (coral accent on cream) */
+/* Class names retained for backward compatibility; colors map to the new palette. */
 .text-gold {
-  color: hsl(46 65% 52%);
+  color: hsl(0 79% 65%); /* coral, slightly deeper for contrast on cream */
 }
 
 .text-gold-gradient {
-  background: linear-gradient(to right, hsl(45 68% 84%), hsl(46 65% 52%));
+  background: linear-gradient(to right, hsl(0 79% 78%), hsl(0 79% 62%));
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   background-clip: text;
@@ -222,20 +218,20 @@
 }
 
 .border-gold {
-  border-color: hsl(46 65% 52% / 0.3);
+  border-color: hsl(0 79% 72% / 0.5);
 }
 
 .bg-gold {
-  background-color: hsl(46 65% 52%);
+  background-color: hsl(0 79% 72%);
 }
 
 .bg-luxury-gradient {
-  background: radial-gradient(circle at 50% 0%, hsl(349 48% 11% / 0.15) 0%, transparent 50%),
-              linear-gradient(to bottom, hsl(0 0% 3%), hsl(0 0% 5%));
+  background: radial-gradient(circle at 50% 0%, hsl(0 79% 90% / 0.4) 0%, transparent 60%),
+              linear-gradient(to bottom, hsl(33 33% 97%), hsl(33 33% 94%));
 }
 
 .gold-glow {
-  box-shadow: 0 0 20px hsl(46 65% 52% / 0.15);
+  box-shadow: 0 8px 24px hsl(0 79% 72% / 0.25);
 }
 
 /*
@@ -254,11 +250,9 @@
 }
 
 .glass-card {
-  background: rgba(12, 12, 12, 0.6);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
-  border: 1px solid rgba(212, 175, 55, 0.15);
-  box-shadow: 0 4px 30px rgba(0, 0, 0, 0.5);
+  background: #FFFFFF;
+  border: 1px solid hsl(40 17% 90%);
+  box-shadow: 0 4px 16px rgba(10, 31, 68, 0.05);
 }
 
 .section-label {
@@ -267,7 +261,7 @@
   letter-spacing: 0.3em;
   text-transform: uppercase;
   font-weight: 600;
-  color: hsl(45 68% 84%);
+  color: hsl(0 79% 62%);
   display: inline-flex;
   align-items: center;
   gap: 0.75rem;
@@ -278,7 +272,7 @@
   width: 20px;
   height: 1px;
   background: currentColor;
-  opacity: 0.5;
+  opacity: 0.6;
 }
 
 .text-display {
@@ -312,24 +306,7 @@
   bottom: -4px;
   width: 40px;
   height: 2px;
-  background: hsl(46 65% 52%);
-}
-
-/* Lenis smooth scroll */
-html.lenis, html.lenis body {
-  height: auto;
-}
-.lenis.lenis-smooth {
-  scroll-behavior: auto !important;
-}
-.lenis.lenis-smooth [data-lenis-prevent] {
-  overscroll-behavior: contain;
-}
-.lenis.lenis-stopped {
-  overflow: hidden;
-}
-.lenis.lenis-smooth iframe {
-  pointer-events: none;
+  background: hsl(0 79% 65%);
 }
 
 /* Image placeholder gradient */
@@ -364,9 +341,10 @@ html.lenis, html.lenis body {
 }
 
 /* Scrollbar */
-::-webkit-scrollbar { width: 6px; }
-::-webkit-scrollbar-track { background: hsl(var(--background)); }
-::-webkit-scrollbar-thumb { background: hsl(var(--accent)); }
+::-webkit-scrollbar { width: 8px; }
+::-webkit-scrollbar-track { background: hsl(33 33% 94%); }
+::-webkit-scrollbar-thumb { background: hsl(40 17% 80%); border-radius: 4px; }
+::-webkit-scrollbar-thumb:hover { background: hsl(0 79% 72%); }
 
 @layer utilities {
   input[type="search"]::-webkit-search-cancel-button { @apply hidden; }

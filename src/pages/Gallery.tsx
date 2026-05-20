@@ -57,7 +57,7 @@ export default function Gallery() {
       <section className="relative h-[55vh] flex items-end pb-20 overflow-hidden">
         <div className="absolute inset-0 bg-black/40 z-10" />
         <div className="absolute inset-0 z-0" style={{ backgroundImage: `url(${images[3]})`, backgroundSize: "cover", backgroundPosition: "center" }} />
-        <div className="absolute inset-0 z-10" style={{ background: "radial-gradient(circle at 50% 100%, rgba(212, 175, 55, 0.3) 0%, transparent 60%), linear-gradient(to top, rgba(5,5,5,1) 0%, rgba(5,5,5,0.2) 50%, rgba(5,5,5,0.6) 100%)" }} />
+        <div className="absolute inset-0 z-10" style={{ background: "radial-gradient(circle at 50% 100%, rgba(240, 128, 128, 0.2) 0%, transparent 60%), linear-gradient(to top, rgba(250,246,242,1) 0%, rgba(10,31,68,0.1) 50%, rgba(10,31,68,0.4) 100%)" }} />
         <div className="relative max-w-screen-xl mx-auto px-6 lg:px-12 z-20">
           <motion.p className="section-label mb-4 text-gold" initial={{ opacity: 0 }} animate={{ opacity: 1 }}>Portfolio</motion.p>
           <motion.h1 className="text-display text-5xl lg:text-8xl text-white" initial={{ opacity: 0, y: 40 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.2, duration: 1 }}>
@@ -73,7 +73,7 @@ export default function Gallery() {
             <motion.button
               key={cat}
               onClick={() => setActiveCategory(cat)}
-              className={`px-5 py-2.5 border section-label transition-colors hover:border-gold/60 ${activeCategory === cat ? "border-gold bg-gold text-background" : "border-gold/20 text-muted-foreground hover:text-gold"}`}
+              className={`px-5 py-2.5 border section-label transition-colors hover:border-gold/60 rounded-full ${activeCategory === cat ? "border-gold bg-gold text-white" : "border-border text-muted-foreground bg-white hover:text-gold"}`}
               whileHover={{ scale: 1.02 }}
               whileTap={{ scale: 0.98 }}
               data-testid={`filter-${cat.toLowerCase().replace(/\s+/g, "-")}`}
@@ -96,7 +96,7 @@ export default function Gallery() {
             {filtered.map((item, idx) => (
               <motion.div
                 key={item.id}
-                className="break-inside-avoid mb-3 cursor-pointer overflow-hidden group"
+                className="break-inside-avoid mb-3 cursor-pointer overflow-hidden group rounded-xl"
                 style={{ backgroundImage: `url(${item.image})`, backgroundSize: "cover", backgroundPosition: "center", aspectRatio: idx % 3 === 0 ? "3/4" : idx % 3 === 1 ? "1/1" : "4/5" }}
                 onClick={() => openLightbox(idx)}
                 whileHover={{ scale: 1.02 }}

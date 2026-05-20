@@ -53,7 +53,7 @@ export default function About() {
       <section className="relative h-[70vh] flex items-end pb-20 overflow-hidden">
         <div className="absolute inset-0 bg-black/40 z-10" />
         <div className="absolute inset-0 z-0" style={{ backgroundImage: `url(${images[0]})`, backgroundSize: "cover", backgroundPosition: "center" }} />
-        <div className="absolute inset-0 z-10" style={{ background: "radial-gradient(circle at 50% 100%, rgba(212, 175, 55, 0.3) 0%, transparent 60%), linear-gradient(to top, rgba(5,5,5,1) 0%, rgba(5,5,5,0.2) 50%, rgba(5,5,5,0.6) 100%)" }} />
+        <div className="absolute inset-0 z-10" style={{ background: "radial-gradient(circle at 50% 100%, rgba(240, 128, 128, 0.2) 0%, transparent 60%), linear-gradient(to top, rgba(250,246,242,1) 0%, rgba(10,31,68,0.1) 50%, rgba(10,31,68,0.4) 100%)" }} />
         <div className="relative max-w-screen-xl mx-auto px-6 lg:px-12 z-20">
           <motion.p
             className="section-label mb-4 text-gold"
@@ -79,7 +79,7 @@ export default function About() {
         <section className="py-24 lg:py-32 grid grid-cols-1 lg:grid-cols-2 gap-16">
           <div>
             <p className="section-label mb-6 gsap-reveal text-gold">Origin</p>
-            <h2 className="text-display text-4xl lg:text-5xl mb-8 gsap-reveal text-white">
+            <h2 className="text-display text-4xl lg:text-5xl mb-8 gsap-reveal text-foreground">
               Born from the grandeur of<br />
               <em className="not-italic text-gold-gradient">royal Indian celebrations</em>
             </h2>
@@ -106,7 +106,7 @@ export default function About() {
         <section className="py-24 lg:py-32 text-center relative overflow-hidden">
           <div className="absolute inset-0 bg-[radial-gradient(circle_at_50%_50%,rgba(212,175,55,0.05),transparent_70%)]" />
           <p className="section-label mb-6 gsap-reveal text-gold relative z-10 justify-center">Our Philosophy</p>
-          <blockquote className="text-display text-3xl lg:text-5xl max-w-4xl mx-auto gsap-reveal text-white relative z-10">
+          <blockquote className="text-display text-3xl lg:text-5xl max-w-4xl mx-auto gsap-reveal text-foreground relative z-10">
             &ldquo;We don&rsquo;t decorate spaces &mdash; we compose experiences.&rdquo;
           </blockquote>
           <p className="text-body mt-8 max-w-2xl mx-auto text-sm gsap-reveal relative z-10">
@@ -124,7 +124,7 @@ export default function About() {
               data-testid={`card-value-${i}`}
             >
               <div className="h-px mb-6 bg-gold/20 group-hover:bg-gold/40 transition-colors" />
-              <h3 className="font-serif text-xl mb-3 text-white">{v.title}</h3>
+              <h3 className="font-serif text-xl mb-3 text-foreground">{v.title}</h3>
               <p className="text-body text-sm">{v.body}</p>
             </motion.div>
           ))}
@@ -137,7 +137,7 @@ export default function About() {
           </div>
           <div>
             <p className="section-label mb-6 gsap-reveal text-gold">Heritage</p>
-            <h2 className="text-display text-4xl lg:text-5xl mb-6 gsap-reveal text-white">
+            <h2 className="text-display text-4xl lg:text-5xl mb-6 gsap-reveal text-foreground">
               Rooted in centuries<br />of Indian craft tradition
             </h2>
             <p className="text-body text-sm mb-6 gsap-reveal">
@@ -157,7 +157,7 @@ export default function About() {
             </div>
             <div className="lg:col-span-2 flex flex-col justify-center">
               <p className="section-label mb-4 gsap-reveal text-gold">Creative Director</p>
-              <h2 className="text-display text-4xl lg:text-5xl mb-6 gsap-reveal text-white">Priya Sharma</h2>
+              <h2 className="text-display text-4xl lg:text-5xl mb-6 gsap-reveal text-foreground">Priya Sharma</h2>
               <p className="text-body text-sm mb-6 gsap-reveal">
                 With over fifteen years devoted to the art of celebration, Priya Sharma founded Alankaran with a singular conviction: that a wedding should be indistinguishable from great art. Trained in art direction and with roots in classical Indian design, she brings an editorial precision and emotional depth to every project.
               </p>
@@ -174,16 +174,16 @@ export default function About() {
       </div>
 
       {/* CTA */}
-      <div className="py-24 text-center border-t border-gold/10 bg-black">
+      <div className="py-24 text-center border-t border-border bg-secondary">
         <p className="section-label mb-4 text-gold justify-center">Ready to Begin?</p>
-        <h3 className="text-display text-4xl mb-8 text-white">Let&rsquo;s craft your story together.</h3>
+        <h3 className="text-display text-4xl mb-8 text-foreground">Let&rsquo;s craft your story together.</h3>
         <Link href="/contact">
           <motion.button
-            className="px-10 py-4 bg-gold text-background section-label hover:bg-gold/90 hover:gold-glow transition-all"
+            className="px-10 py-4 bg-gold text-white font-medium tracking-widest text-xs uppercase rounded-full hover:bg-gold/90 hover:gold-glow transition-all"
             whileHover={{ scale: 1.03 }}
             data-testid="btn-about-contact"
           >
-            Start the Conversation
+            Start the Conversation →
           </motion.button>
         </Link>
       </div>

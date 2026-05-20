@@ -9,7 +9,6 @@ import SEO from "@/components/SEO";
 gsap.registerPlugin(ScrollTrigger);
 
 const HeroCanvas = lazy(() => import("@/components/HeroCanvas"));
-const DecorCanvas = lazy(() => import("@/components/DecorCanvas"));
 
 const services = [
   { name: "Wedding Planning", desc: "From vision to reality — every detail orchestrated with precision and care." },
@@ -81,13 +80,11 @@ export default function Home() {
   const [mouseX, setMouseX] = useState(0);
   const [mouseY, setMouseY] = useState(0);
   const [isMobile, setIsMobile] = useState(false);
-  const [decorMouseX, setDecorMouseX] = useState(0);
-  const [decorMouseY, setDecorMouseY] = useState(0);
 
-  const springX = useSpring(0, { stiffness: 60, damping: 20 });
-  const springY = useSpring(0, { stiffness: 60, damping: 20 });
-  const heroMoveX = useTransform(springX, [-1, 1], [-18, 18]);
-  const heroMoveY = useTransform(springY, [-1, 1], [-10, 10]);
+  const springX = useSpring(0, { stiffness: 180, damping: 18, mass: 0.4 });
+  const springY = useSpring(0, { stiffness: 180, damping: 18, mass: 0.4 });
+  const heroMoveX = useTransform(springX, [-1, 1], [-32, 32]);
+  const heroMoveY = useTransform(springY, [-1, 1], [-18, 18]);
 
   const servicesRef = useRef<HTMLDivElement>(null);
   const aboutRef = useRef<HTMLDivElement>(null);
@@ -174,11 +171,11 @@ export default function Home() {
         <div
           className="absolute inset-0 z-10"
           style={{
-            background: "radial-gradient(circle at 50% 50%, rgba(212, 175, 55, 0.15) 0%, transparent 80%), linear-gradient(to top, rgba(5,5,5,1) 0%, rgba(5,5,5,0.4) 50%, rgba(5,5,5,0.6) 100%)",
+            background: "radial-gradient(circle at 50% 50%, rgba(240, 128, 128, 0.1) 0%, transparent 80%), linear-gradient(to top, rgba(250,246,242,1) 0%, rgba(10,31,68,0.3) 50%, rgba(10,31,68,0.5) 100%)",
           }}
         />
         <div
-          className="absolute inset-0 bg-black/30 z-10"
+          className="absolute inset-0 bg-black/25 z-10"
         />
 
         {/* Side labels */}
@@ -230,17 +227,17 @@ export default function Home() {
           >
             <Link href="/contact">
               <motion.button
-                className="px-8 py-4 bg-gold text-background font-sans font-medium tracking-widest text-xs uppercase hover:bg-gold/90 hover:gold-glow transition-all"
+                className="px-8 py-4 bg-gold text-white font-sans font-medium tracking-widest text-xs uppercase hover:bg-gold/90 hover:gold-glow transition-all rounded-full"
                 whileHover={{ scale: 1.03 }}
                 whileTap={{ scale: 0.97 }}
                 data-testid="btn-plan-celebration"
               >
-                Plan Your Wedding
+                Plan Your Wedding →
               </motion.button>
             </Link>
             <Link href="/wedding-stories">
               <motion.button
-                className="px-8 py-4 border border-gold/50 text-gold font-sans font-medium tracking-widest text-xs uppercase hover:bg-gold/10 transition-colors"
+                className="px-8 py-4 bg-white text-foreground border border-border font-sans font-medium tracking-widest text-xs uppercase hover:bg-secondary transition-colors rounded-full"
                 whileHover={{ scale: 1.03 }}
                 whileTap={{ scale: 0.97 }}
                 data-testid="btn-explore-weddings"
@@ -308,7 +305,7 @@ export default function Home() {
             </h2>
             <Link href="/about">
               <motion.button
-                className="reveal-text mt-4 px-8 py-3 border border-gold text-gold section-label hover:bg-gold hover:text-background hover:gold-glow transition-all"
+                className="reveal-text mt-4 px-8 py-3 border border-gold text-gold section-label hover:bg-gold hover:text-white hover:gold-glow transition-all rounded-full"
                 whileHover={{ scale: 1.02 }}
                 data-testid="btn-our-story"
               >
@@ -349,8 +346,8 @@ export default function Home() {
             {services.map((s, i) => (
               <motion.div
                 key={s.name}
-                className="service-card glass-card p-5 cursor-pointer opacity-0 group relative overflow-hidden transition-colors hover:border-gold/60"
-                whileHover={{ y: -6, boxShadow: "0 0 20px rgba(212, 175, 55, 0.2)" }}
+                className="service-card glass-card p-5 cursor-pointer opacity-0 group relative overflow-hidden transition-all hover:border-gold/60 rounded-xl"
+                whileHover={{ y: -6, boxShadow: "0 12px 32px rgba(10, 31, 68, 0.1)" }}
                 transition={{ duration: 0.3 }}
                 data-testid={`card-service-${i}`}
               >
@@ -358,20 +355,25 @@ export default function Home() {
                   0{i + 1}
                 </div>
                 <div
-                  className="w-full aspect-[4/3] mb-4 relative z-10"
+                  className="w-full aspect-[4/3] mb-4 relative z-10 rounded-lg overflow-hidden"
                   style={{ backgroundImage: `url(${images[i % images.length]})`, backgroundSize: "cover", backgroundPosition: "center" }}
                 />
-                <h3 className="font-serif text-lg mb-2 text-white">{s.name}</h3>
+                <h3 className="font-serif text-lg mb-2 text-foreground">{s.name}</h3>
                 <p className="text-body text-[13px]">
                   {s.desc}
                 </p>
+                <Link href="/services">
+                  <span className="inline-flex items-center gap-1 mt-3 text-xs font-medium text-gold hover:gap-2 transition-all cursor-pointer">
+                    Explore <span aria-hidden>→</span>
+                  </span>
+                </Link>
               </motion.div>
             ))}
           </div>
           <div className="text-center mt-12">
             <Link href="/services">
               <motion.button
-                className="px-10 py-4 border border-gold text-gold section-label hover:bg-gold hover:text-background transition-all"
+                className="px-10 py-4 border border-gold text-gold section-label hover:bg-gold hover:text-white transition-all rounded-full"
                 whileHover={{ scale: 1.02 }}
                 data-testid="btn-all-services"
               >
@@ -410,6 +412,23 @@ export default function Home() {
               </motion.div>
             ))}
           </div>
+          {/* CTA banner after themes */}
+          <div className="mt-16 glass-card rounded-2xl p-8 lg:p-10 flex flex-col md:flex-row items-center justify-between gap-6">
+            <div>
+              <p className="font-serif text-xl lg:text-2xl text-foreground mb-1">Not sure which theme suits you?</p>
+              <p className="text-body text-sm">Tell us your guest count and style — we&rsquo;ll curate matching concepts.</p>
+            </div>
+            <Link href="/contact">
+              <motion.button
+                className="px-7 py-3 bg-gold text-white font-sans font-medium tracking-widest text-xs uppercase rounded-full hover:bg-gold/90 hover:gold-glow transition-all shrink-0"
+                whileHover={{ scale: 1.03 }}
+                whileTap={{ scale: 0.97 }}
+                data-testid="btn-themes-cta"
+              >
+                Get Free Consultation →
+              </motion.button>
+            </Link>
+          </div>
         </div>
       </section>
 
@@ -433,7 +452,7 @@ export default function Home() {
               </p>
               <Link href="/services">
                 <motion.button
-                  className="px-8 py-3 border border-gold text-gold section-label hover:bg-gold hover:text-background hover:gold-glow transition-all"
+                  className="px-8 py-3 border border-gold text-gold section-label hover:bg-gold hover:text-white hover:gold-glow transition-all rounded-full"
                   whileHover={{ scale: 1.02 }}
                   data-testid="btn-discover-services"
                 >
@@ -441,24 +460,66 @@ export default function Home() {
                 </motion.button>
               </Link>
             </div>
-            <div
-              className="h-96 lg:h-[500px]"
-              onMouseMove={(e) => {
-                const rect = e.currentTarget.getBoundingClientRect();
-                setDecorMouseX((e.clientX - rect.left) / rect.width * 2 - 1);
-                setDecorMouseY((e.clientY - rect.top) / rect.height * 2 - 1);
-              }}
-            >
-              <Suspense fallback={<div className="w-full h-full img-placeholder" />}>
-                <DecorCanvas mouseX={decorMouseX} mouseY={decorMouseY} isMobile={isMobile} />
-              </Suspense>
+            <div className="relative h-96 lg:h-[500px]">
+              {/* Main image */}
+              <motion.div
+                className="absolute right-0 top-0 w-[78%] h-[88%] rounded-2xl overflow-hidden shadow-lg"
+                initial={{ opacity: 0, x: 30 }}
+                whileInView={{ opacity: 1, x: 0 }}
+                viewport={{ once: true }}
+                transition={{ duration: 0.8 }}
+              >
+                <img
+                  src={images[3]}
+                  alt="Floral stage design"
+                  className="w-full h-full object-cover"
+                  loading="lazy"
+                />
+              </motion.div>
+
+              {/* Overlapping image bottom-left */}
+              <motion.div
+                className="absolute left-0 bottom-0 w-[55%] h-[58%] rounded-2xl overflow-hidden shadow-xl border-4 border-background"
+                initial={{ opacity: 0, y: 30 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ duration: 0.8, delay: 0.15 }}
+              >
+                <img
+                  src={images[7]}
+                  alt="Floral detail"
+                  className="w-full h-full object-cover"
+                  loading="lazy"
+                />
+              </motion.div>
+
+              {/* Coral accent dot */}
+              <motion.div
+                className="absolute -top-3 -left-3 w-20 h-20 rounded-full bg-gold/15 hidden lg:block"
+                initial={{ opacity: 0, scale: 0 }}
+                whileInView={{ opacity: 1, scale: 1 }}
+                viewport={{ once: true }}
+                transition={{ duration: 0.6, delay: 0.3 }}
+              />
+
+              {/* Small badge top-right */}
+              <motion.div
+                className="absolute -top-2 right-8 bg-white border border-border rounded-full px-4 py-2 shadow-sm flex items-center gap-2"
+                initial={{ opacity: 0, y: -10 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ duration: 0.6, delay: 0.4 }}
+              >
+                <span className="w-2 h-2 rounded-full bg-gold" />
+                <span className="text-[10px] font-medium tracking-widest uppercase text-foreground">Bespoke Craft</span>
+              </motion.div>
             </div>
           </div>
         </div>
       </section>
 
       {/* ─── CINEMATIC IMAGE GRID ─── */}
-      <section className="py-12 lg:py-20 bg-muted/20">
+      <section className="py-12 lg:py-20 bg-secondary">
         <div className="max-w-screen-xl mx-auto px-6 lg:px-12">
           <div className="grid grid-cols-3 gap-2 md:gap-3">
             {/* Row 1: wide + tall stack */}
@@ -502,9 +563,14 @@ export default function Home() {
                 <img src={images[i % images.length]} alt={s.couple} className="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" loading="lazy" />
                 <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/40 to-transparent z-10" />
                 <div className="absolute bottom-0 left-0 w-full p-6 z-20">
-                  <p className="section-label mb-2 text-gold/80">{s.date} — {s.location}</p>
+                  <p className="section-label mb-2 text-white/80">{s.date} — {s.location}</p>
                   <h3 className="font-serif text-3xl mb-1 text-white">{s.couple}</h3>
                   <p className="text-body text-sm text-white/70">{s.theme}</p>
+                  <Link href="/wedding-stories">
+                    <span className="inline-flex items-center gap-1 mt-3 text-xs font-medium text-white hover:gap-2 transition-all cursor-pointer">
+                      Read story <span aria-hidden>→</span>
+                    </span>
+                  </Link>
                 </div>
               </motion.div>
             ))}
@@ -512,7 +578,7 @@ export default function Home() {
           <div className="text-center mt-12">
             <Link href="/wedding-stories">
               <motion.button
-                className="px-10 py-4 border border-gold text-gold section-label hover:bg-gold hover:text-background transition-all"
+                className="px-10 py-4 border border-gold text-gold section-label hover:bg-gold hover:text-white transition-all rounded-full"
                 whileHover={{ scale: 1.02 }}
                 data-testid="btn-all-stories"
               >
@@ -524,7 +590,7 @@ export default function Home() {
       </section>
 
       {/* ─── VIDEO REELS ─── */}
-      <section className="py-24 lg:py-32 bg-muted/20">
+      <section className="py-24 lg:py-32 bg-secondary">
         <div className="max-w-screen-xl mx-auto px-6 lg:px-12">
           <div className="text-center mb-16">
             <p className="section-label mb-4 text-gold justify-center">Cinematic Stories</p>
@@ -567,7 +633,7 @@ export default function Home() {
       </section>
 
       {/* ─── PLANNING JOURNEY ─── */}
-      <section className="py-24 lg:py-32 relative border-y border-gold/10 bg-black/40">
+      <section className="py-24 lg:py-32 relative border-y border-border bg-secondary">
         <div className="max-w-screen-xl mx-auto px-6 lg:px-12 relative z-10">
           <div className="text-center mb-20">
             <p className="section-label mb-4 text-gold justify-center">The Experience</p>
@@ -579,7 +645,7 @@ export default function Home() {
             {/* Vertical Line (Mobile) */}
             <div className="md:hidden absolute left-8 top-0 w-[1px] h-full bg-gradient-to-b from-transparent via-gold/50 to-transparent" />
             
-            <div className="grid grid-cols-1 md:grid-cols-5 gap-8 md:gap-4 relative z-10">
+            <div className="grid grid-cols-1 md:grid-cols-5 gap-8 md:gap-4 relative z-10 mb-12">
               {[
                 { step: "01", title: "Discovery", desc: "Understanding your vision, style, and essential requirements." },
                 { step: "02", title: "Vision", desc: "Conceptualizing the design theme and creative direction." },
@@ -595,16 +661,33 @@ export default function Home() {
                   viewport={{ once: true }}
                   transition={{ delay: i * 0.15 }}
                 >
-                  <div className="w-16 h-16 shrink-0 md:w-20 md:h-20 rounded-full bg-background border border-gold/40 flex items-center justify-center font-serif text-xl text-gold group-hover:bg-gold group-hover:text-background group-hover:gold-glow transition-all">
+                  <div className="w-16 h-16 shrink-0 md:w-20 md:h-20 rounded-full bg-white border border-gold/40 flex items-center justify-center font-serif text-xl text-gold group-hover:bg-gold group-hover:text-white group-hover:gold-glow transition-all">
                     {item.step}
                   </div>
                   <div>
-                    <h3 className="font-serif text-xl md:text-2xl mb-2 text-white group-hover:text-gold transition-colors">{item.title}</h3>
+                    <h3 className="font-serif text-xl md:text-2xl mb-2 text-foreground group-hover:text-gold transition-colors">{item.title}</h3>
                     <p className="text-body text-xs px-2">{item.desc}</p>
                   </div>
                 </motion.div>
               ))}
             </div>
+          </div>
+          {/* CTA banner after planning journey */}
+          <div className="mt-16 max-w-4xl mx-auto bg-white border border-border rounded-2xl p-8 lg:p-10 flex flex-col md:flex-row items-center justify-between gap-6 shadow-sm">
+            <div>
+              <p className="font-serif text-xl lg:text-2xl text-foreground mb-1">Ready to begin your journey?</p>
+              <p className="text-body text-sm">Book a complimentary consultation. We&rsquo;ll respond within 24 hours.</p>
+            </div>
+            <Link href="/contact">
+              <motion.button
+                className="px-7 py-3 bg-gold text-white font-sans font-medium tracking-widest text-xs uppercase rounded-full hover:bg-gold/90 hover:gold-glow transition-all shrink-0"
+                whileHover={{ scale: 1.03 }}
+                whileTap={{ scale: 0.97 }}
+                data-testid="btn-journey-cta"
+              >
+                Start Planning →
+              </motion.button>
+            </Link>
           </div>
         </div>
       </section>
@@ -650,7 +733,7 @@ export default function Home() {
           <div className="text-center mt-12">
             <Link href="/testimonials">
               <motion.button
-                className="px-10 py-4 border border-gold text-gold section-label hover:bg-gold hover:text-background transition-all"
+                className="px-10 py-4 border border-gold text-gold section-label hover:bg-gold hover:text-white transition-all rounded-full"
                 whileHover={{ scale: 1.02 }}
                 data-testid="btn-all-testimonials"
               >
@@ -676,7 +759,7 @@ export default function Home() {
             Begin Your Journey
           </motion.p>
           <motion.h2
-            className="text-display text-4xl lg:text-7xl mb-6 text-white"
+            className="text-display text-4xl lg:text-7xl mb-6 text-foreground"
             initial={{ opacity: 0, y: 30 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
@@ -695,7 +778,7 @@ export default function Home() {
           </motion.p>
           <Link href="/contact">
             <motion.button
-              className="px-10 py-5 section-label bg-gold text-background hover:bg-gold/90 hover:gold-glow transition-all"
+              className="px-10 py-5 section-label bg-gold text-white hover:bg-gold/90 hover:gold-glow transition-all rounded-full"
               whileHover={{ scale: 1.03 }}
               whileTap={{ scale: 0.97 }}
               data-testid="btn-cta-book"

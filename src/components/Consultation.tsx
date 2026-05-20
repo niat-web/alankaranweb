@@ -5,7 +5,7 @@ import { Calendar, CheckSquare } from "lucide-react";
 const sources = ["A Friend", "Instagram", "Facebook", "Blog or Magazine"];
 
 const inputBase =
-  "w-full bg-transparent border-b border-gold/30 font-sans font-light text-sm placeholder-transparent focus:outline-none focus:border-gold transition-colors duration-300 py-3 text-white";
+  "w-full bg-transparent border-b border-border font-sans font-light text-sm placeholder-transparent focus:outline-none focus:border-gold transition-colors duration-300 py-3 text-foreground";
 
 export default function Consultation() {
   const [form, setForm] = useState({
@@ -38,8 +38,7 @@ export default function Consultation() {
   return (
     <section
       id="consultation"
-      className="relative overflow-hidden"
-      style={{ background: "hsl(0 0% 7%)" }}
+      className="relative overflow-hidden bg-secondary"
     >
       <div className="grid grid-cols-1 lg:grid-cols-2 min-h-[700px]">
         {/* Left: luxury image panel */}
@@ -55,7 +54,7 @@ export default function Consultation() {
                 ✦
               </div>
               <p
-                className="font-serif text-3xl lg:text-4xl leading-tight mb-6 text-white"
+                className="font-serif text-3xl lg:text-4xl leading-tight mb-6 text-foreground"
               >
                 Your celebration begins with a single conversation.
               </p>
@@ -69,14 +68,11 @@ export default function Consultation() {
               </p>
             </div>
           </div>
-          <div
-            className="absolute inset-0 bg-black/40"
-          />
         </div>
 
         {/* Right: form panel */}
         <div
-          className="relative flex flex-col justify-center px-6 md:px-12 xl:px-16 py-20 bg-black"
+          className="relative flex flex-col justify-center px-6 md:px-12 xl:px-16 py-20 bg-white"
         >
           {/* Heading */}
           <div className="mb-12">
@@ -93,7 +89,7 @@ export default function Consultation() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ delay: 0.1 }}
-              className="font-serif text-3xl lg:text-4xl text-white"
+              className="font-serif text-3xl lg:text-4xl text-foreground"
             >
               Request a Consultation
             </motion.h2>
@@ -112,7 +108,7 @@ export default function Consultation() {
                 ✦
               </div>
               <h3
-                className="font-serif text-3xl mb-4 text-white"
+                className="font-serif text-3xl mb-4 text-foreground"
               >
                 Thank You
               </h3>
@@ -257,7 +253,7 @@ export default function Consultation() {
                         className={`flex-shrink-0 w-4 h-4 border flex items-center justify-center transition-colors duration-200 ${
                           form.sources.includes(src)
                             ? "border-gold bg-gold/10"
-                            : "border-gold/30 bg-transparent"
+                            : "border-border bg-transparent"
                         }`}
                       >
                         {form.sources.includes(src) && (
@@ -270,7 +266,7 @@ export default function Consultation() {
                       <span
                         className={`font-sans font-light text-sm transition-colors ${
                           form.sources.includes(src)
-                            ? "text-white"
+                            ? "text-foreground"
                             : "text-muted-foreground"
                         }`}
                       >
@@ -289,7 +285,7 @@ export default function Consultation() {
                 >
                   Event Date *
                 </label>
-                <div className="flex items-center gap-3 border-b border-gold/30 pb-3">
+                <div className="flex items-center gap-3 border-b border-border pb-3">
                   <Calendar size={14} className="text-gold" />
                   <input
                     type="date"
@@ -297,8 +293,8 @@ export default function Consultation() {
                     required
                     value={form.date}
                     onChange={(e) => setForm({ ...form, date: e.target.value })}
-                    className="bg-transparent font-sans font-light text-sm focus:outline-none flex-1 text-white"
-                    style={{ colorScheme: "dark" }}
+                    className="bg-transparent font-sans font-light text-sm focus:outline-none flex-1 text-foreground"
+                    style={{ colorScheme: "light" }}
                     data-testid="input-c-date"
                   />
                 </div>
@@ -337,7 +333,7 @@ export default function Consultation() {
                   rows={4}
                   value={form.event}
                   onChange={(e) => setForm({ ...form, event: e.target.value })}
-                  className="w-full bg-transparent border border-gold/30 font-sans font-light text-sm focus:outline-none focus:border-gold transition-colors duration-300 p-4 resize-none mt-1 text-white"
+                  className="w-full bg-transparent border border-border font-sans font-light text-sm focus:outline-none focus:border-gold transition-colors duration-300 p-4 resize-none mt-1 text-foreground rounded-lg"
                   placeholder="The number and kind of functions you're planning, venues, style, anything you'd like us to know..."
                   data-testid="textarea-c-event"
                 />
@@ -346,7 +342,7 @@ export default function Consultation() {
               {/* Submit */}
               <motion.button
                 type="submit"
-                className="w-full py-4 font-sans text-xs uppercase tracking-widest transition-all bg-gold text-background hover:bg-gold/90 hover:gold-glow"
+                className="w-full py-4 font-sans text-xs uppercase tracking-widest font-medium transition-all bg-gold text-white hover:bg-gold/90 hover:gold-glow rounded-full"
                 whileHover={{ scale: 1.01 }}
                 whileTap={{ scale: 0.98 }}
                 data-testid="btn-consultation-submit"

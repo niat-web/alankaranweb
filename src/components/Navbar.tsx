@@ -7,6 +7,7 @@ const navLinks = [
   { label: "Home", href: "/" },
   { label: "About", href: "/about" },
   { label: "Luxury Services", href: "/services" },
+  { label: "Destinations", href: "/destination-weddings" },
   { label: "Wedding Stories", href: "/wedding-stories" },
   { label: "Gallery", href: "/gallery" },
   { label: "Testimonials", href: "/testimonials" },
@@ -40,10 +41,11 @@ export default function Navbar() {
         className="fixed top-0 left-0 right-0 z-50 transition-all duration-500"
         style={{
           background: scrolled
-            ? "rgba(8, 8, 8, 0.85)"
-            : "transparent",
-          backdropFilter: scrolled ? "blur(16px)" : "none",
-          borderBottom: scrolled ? "1px solid hsl(46 65% 52% / 0.3)" : "1px solid transparent",
+            ? "rgba(255, 255, 255, 0.95)"
+            : "rgba(250, 246, 242, 0.85)",
+          backdropFilter: "blur(14px) saturate(140%)",
+          borderBottom: scrolled ? "1px solid hsl(40 17% 88%)" : "1px solid transparent",
+          boxShadow: scrolled ? "0 2px 12px rgba(10, 31, 68, 0.05)" : "none",
         }}
         initial={{ y: -20, opacity: 0 }}
         animate={{ y: 0, opacity: 1 }}
@@ -57,20 +59,20 @@ export default function Navbar() {
               whileHover={{ opacity: 0.8 }}
               data-testid="logo"
             >
-              <span className="font-serif text-2xl tracking-[0.25em] text-white leading-none">ALANKARAN</span>
-              <span className="font-sans text-[7px] tracking-[0.4em] text-gold/90 mt-1.5 uppercase font-medium">Weddings & Events</span>
+              <span className="font-serif text-2xl tracking-[0.25em] text-foreground leading-none">ALANKARAN</span>
+              <span className="font-sans text-[7px] tracking-[0.4em] text-gold mt-1.5 uppercase font-medium">Weddings & Events</span>
             </motion.div>
           </Link>
 
-          {/* Desktop Nav - Centered */}
-          <div className="hidden lg:flex absolute left-1/2 -translate-x-1/2 items-center gap-8 whitespace-nowrap">
+          {/* Desktop Nav - Right aligned */}
+          <div className="hidden lg:flex items-center gap-7 whitespace-nowrap">
             {navLinks.map((link) => (
               <Link key={link.href} href={link.href}>
                 <motion.span
                   className={`group relative cursor-pointer transition-colors duration-300 pb-1 text-[10px] tracking-[0.2em] uppercase font-medium ${
                     location === link.href
                       ? "text-gold"
-                      : "text-white/70 hover:text-white"
+                      : "text-foreground/70 hover:text-foreground"
                   }`}
                   whileHover={{ y: -1 }}
                   data-testid={`nav-link-${link.label.toLowerCase().replace(/\s+/g, "-")}`}
@@ -83,31 +85,18 @@ export default function Navbar() {
             ))}
           </div>
 
-          {/* CTA + Hamburger */}
-          <div className="flex items-center gap-4">
-            <Link href="/contact">
-              <motion.button
-                className="hidden lg:block px-6 py-2 border border-gold/40 text-gold section-label hover:bg-gold/10 transition-all text-[10px]"
-                whileHover={{ scale: 1.02 }}
-                whileTap={{ scale: 0.98 }}
-                data-testid="btn-book-consultation"
-              >
-                CONSULTATION
-              </motion.button>
-            </Link>
-
-            <motion.button
-              className="lg:hidden p-2 text-foreground min-w-[44px] min-h-[44px] flex items-center justify-center"
-              onClick={() => setMenuOpen(!menuOpen)}
-              whileTap={{ scale: 0.92 }}
-              data-testid="btn-hamburger"
-              aria-label="Toggle menu"
-              aria-expanded={menuOpen}
-              aria-controls="mobile-menu"
-            >
-              {menuOpen ? <X size={20} /> : <Menu size={20} />}
-            </motion.button>
-          </div>
+          {/* Mobile Hamburger */}
+          <motion.button
+            className="lg:hidden p-2 text-foreground min-w-[44px] min-h-[44px] flex items-center justify-center"
+            onClick={() => setMenuOpen(!menuOpen)}
+            whileTap={{ scale: 0.92 }}
+            data-testid="btn-hamburger"
+            aria-label="Toggle menu"
+            aria-expanded={menuOpen}
+            aria-controls="mobile-menu"
+          >
+            {menuOpen ? <X size={20} /> : <Menu size={20} />}
+          </motion.button>
         </div>
       </motion.nav>
 
@@ -117,7 +106,7 @@ export default function Navbar() {
           <motion.div
             id="mobile-menu"
             className="fixed inset-0 z-40 flex flex-col justify-center items-center"
-            style={{ background: "rgba(5, 5, 5, 0.98)" }}
+            style={{ background: "rgba(250, 246, 242, 0.98)" }}
             initial={{ opacity: 0, clipPath: "circle(0% at top right)" }}
             animate={{ opacity: 1, clipPath: "circle(150% at top right)" }}
             exit={{ opacity: 0, clipPath: "circle(0% at top right)" }}
@@ -134,7 +123,7 @@ export default function Navbar() {
                 >
                   <Link href={link.href}>
                     <span
-                      className="font-serif text-3xl text-white/90 hover:text-gold transition-colors cursor-pointer"
+                      className="font-serif text-3xl text-foreground/90 hover:text-gold transition-colors cursor-pointer"
                       data-testid={`mobile-nav-${link.label.toLowerCase().replace(/\s+/g, "-")}`}
                     >
                       {link.label}
@@ -142,21 +131,6 @@ export default function Navbar() {
                   </Link>
                 </motion.div>
               ))}
-              <motion.div
-                initial={{ opacity: 0, y: 30 }}
-                animate={{ opacity: 1, y: 0 }}
-                exit={{ opacity: 0 }}
-                transition={{ delay: 0.55, duration: 0.5 }}
-              >
-                <Link href="/contact">
-                  <button
-                    className="mt-4 px-8 py-3 border border-gold text-gold section-label hover:bg-gold hover:text-foreground transition-all"
-                    data-testid="mobile-btn-book"
-                  >
-                    Book Consultation
-                  </button>
-                </Link>
-              </motion.div>
             </div>
 
             {/* Thin gold divider */}
